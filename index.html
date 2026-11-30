@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#09090B" />
+    <title>
+      Utsman Khuzaifi Abdillah — Portofolio PPKn UNPAM, IT &amp; 15-Platform Downloader
+    </title>
+    <meta
+      name="description"
+      content="Portofolio pribadi Utsman Khuzaifi Abdillah — Mahasiswa PPKn Universitas Pamulang, IT & Bug Hunter. Dilengkapi showcase proyek HCDT dan 15-Platform Media Downloader berbasis Apple Human Interface Guidelines."
+    />
+
+    <!-- Favicon Vektor Berlapis (Apple HIG App Icon Style: Layered Silhouette, Zero Text Clutter) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2309090B'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23E11D48' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M18 18v16c0 7.7 6.3 14 14 14s14-6.3 14-14V18' fill='none' stroke='%23E11D48' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='25' r='5' fill='%233B82F6'/%3E%3C/svg%3E"
+    />
+
+    <!-- Tipografi Tajam & Terbaca: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v3 Play CDN + Custom Apple HIG Design System -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              obsidian: "#09090B",
+              crimson: {
+                DEFAULT: "#E11D48",
+                deep: "#DC2626",
+                light: "#FB7185",
+              },
+              signal: {
+                DEFAULT: "#2563EB",
+                bright: "#3B82F6",
+                text: "#60A5FA",
+              },
+            },
+            fontFamily: {
+              sans: [
+                "Plus Jakarta Sans",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "SF Pro Display",
+                "Segoe UI",
+                "sans-serif",
+              ],
+              mono: ["JetBrains Mono", "SF Mono", "ui-monospace", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Stylesheet Utama Apple HIG (Merender seketika tanpa menunggu jaringan) -->
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+
+  <body class="bg-[#09090B] text-[#F4F4F6] antialiased selection:bg-[#E11D48] selection:text-white">
+    <!-- Aksesibilitas Papan Ketik: Lewati ke Konten Utama -->
+    <a href="#main-content" class="skip-link">Langsung ke Konten Utama</a>
+
+    <!-- Indikator Progres Pemuatan Halus di Tepi Atas -->
+    <div id="top-boot-bar" class="top-boot-bar" aria-hidden="true"></div>
+
+    <!-- Ambient Mesh Halus (Dominan Hitam & Merah dengan Sentuhan Biru) -->
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         FLOATING LIQUID GLASS NAVBAR (`liquid-glass.md`: Functional Layer Only)
+         ====================================================================== -->
+    <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+      <nav
+        id="main-navbar"
+        class="liquid-glass-bar max-w-7xl mx-auto rounded-2xl px-3.5 sm:px-5 py-2.5 transition-all duration-300"
+        aria-label="Navigasi Utama"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <!-- Identitas Brand -->
+          <a
+            href="#hero"
+            class="inline-flex items-center gap-3 min-h-[44px] pr-2 rounded-xl group"
+          >
+            <span
+              class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E11D48] to-[#9F1239] border border-white/20 flex items-center justify-center font-mono text-xs font-bold text-white shadow-md"
+              aria-hidden="true"
+            >
+              UK
+            </span>
+            <span class="flex flex-col">
+              <span class="text-[0.92rem] font-extrabold tracking-tight text-[#F4F4F6] leading-tight">
+                Utsman K. Abdillah
+              </span>
+              <span class="font-mono text-[0.75rem] text-[#60A5FA] leading-tight">
+                PPKn UNPAM · IT &amp; Bug Hunter
+              </span>
+            </span>
+          </a>
+
+          <!-- Menu Desktop -->
+          <div class="hidden lg:flex items-center gap-1">
+            <a href="#hero" data-section="hero" class="nav-link is-active">Beranda</a>
+            <a href="#about" data-section="about" class="nav-link">Tentang Saya</a>
+            <a href="#projects" data-section="projects" class="nav-link">Proyek Tugas</a>
+            <a href="#downloader" data-section="downloader" class="nav-link">15 Downloader</a>
+            <a href="#about-site" data-section="about-site" class="nav-link">Tentang Web</a>
+            <a href="#contact" data-section="contact" class="nav-link">Kontak</a>
+            <a href="#gratitude" data-section="gratitude" class="nav-link">Dedikasi</a>
+          </div>
+
+          <!-- Aksi Cepat Kanan & Toggle Mobile -->
+          <div class="flex items-center gap-2">
+            <a
+              href="#downloader"
+              class="hidden sm:inline-flex hig-btn hig-btn-primary text-[0.85rem] py-2 px-4"
+            >
+              <span>All-Downloader</span>
+            </a>
+
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              class="lg:hidden hig-btn hig-btn-secondary px-3"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer"
+              aria-label="Buka menu navigasi"
+            >
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Drawer Navigasi Mobile -->
+        <div
+          id="mobile-nav-drawer"
+          hidden
+          class="lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-2 gap-1.5"
+        >
+          <a href="#hero" class="nav-link">Beranda</a>
+          <a href="#about" class="nav-link">Tentang Saya</a>
+          <a href="#projects" class="nav-link">5 Proyek Tugas</a>
+          <a href="#downloader" class="nav-link text-[#FB7185]">15 Downloader</a>
+          <a href="#about-site" class="nav-link">Tentang Website</a>
+          <a href="#contact" class="nav-link">Kontak &amp; Pesan</a>
+          <a href="#gratitude" class="nav-link col-span-2">Ucapan Terima Kasih</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ======================================================================
+         MAIN CONTENT
+         ====================================================================== -->
+    <main id="main-content" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20 space-y-20 sm:space-y-28">
+      <!-- ====================================================================
+           1. HERO SECTION (Entrance Motion + Signature Dual-Identity Dossier)
+           ==================================================================== -->
+      <section id="hero" aria-labelledby="hero-heading" class="pt-2 sm:pt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Kolom Kiri: Headline & Navigasi Cepat -->
+          <div class="lg:col-span-7 space-y-6">
+            <div
+              class="entrance-item inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121216] border border-white/10"
+              style="--delay: 40ms"
+            >
+              <span id="telemetry-dot" class="status-dot status-dot-success"></span>
+              <span id="telemetry-text" class="text-[0.8rem] font-semibold text-[#B8B8C3]">
+                Supabase &amp; 15-Downloader Siap
+              </span>
+              <span class="text-white/20" aria-hidden="true">|</span>
+              <span class="font-mono text-[0.76rem] text-[#60A5FA]">NIM 261011500076</span>
+            </div>
+
+            <div class="space-y-3 entrance-item" style="--delay: 110ms">
+              <p class="font-mono text-[0.82rem] font-semibold uppercase tracking-widest text-[#FB7185]">
+                Portofolio Pribadi &amp; Media Utility Hub
+              </p>
+              <h1
+                id="hero-heading"
+                class="text-[2.15rem] sm:text-[3.1rem] lg:text-[3.55rem] font-extrabold tracking-tight text-[#F4F4F6] leading-[1.12]"
+              >
+                Utsman Khuzaifi
+                <span class="bg-gradient-to-r from-[#FB7185] via-[#E11D48] to-[#60A5FA] bg-clip-text text-transparent">
+                  Abdillah
+                </span>
+              </h1>
+              <p class="text-[1.08rem] sm:text-[1.22rem] font-bold text-[#60A5FA] pt-1">
+                Mahasiswa PPKn Universitas Pamulang | IT &amp; Bug Hunter
+              </p>
+            </div>
+
+            <p
+              class="entrance-item text-[1.02rem] sm:text-[1.08rem] text-[#B8B8C3] leading-relaxed max-w-2xl"
+              style="--delay: 180ms"
+            >
+              Menyatukan fondasi pendidikan karakter kebangsaan dan keagamaan dengan
+              semangat eksplorasi keamanan siber serta pengembangan web modern. Berangkat
+              dari rasa ingin tahu sejak kelas 4 SD hingga bangkit kembali menempuh studi di
+              Universitas Pamulang.
+            </p>
+
+            <!-- Tombol Navigasi Cepat (1 Primary CTA per View sesuai `buttons.md › Style`) -->
+            <div
+              class="entrance-item flex flex-wrap items-center gap-3 pt-1"
+              style="--delay: 250ms"
+            >
+              <a href="#downloader" class="hig-btn hig-btn-primary">
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Buka 15-Platform Downloader</span>
+              </a>
+
+              <a href="#projects" class="hig-btn hig-btn-secondary">
+                <span>Lihat 5 Proyek Tugas</span>
+              </a>
+
+              <a href="#about" class="hig-btn hig-btn-ghost">
+                <span>Biodata Lengkap</span>
+              </a>
+
+              <a href="#contact" class="hig-btn hig-btn-ghost">
+                <span>Hubungi Saya</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Signature Element — Civic × Cyber Dual-Identity Dossier -->
+          <div class="lg:col-span-5 entrance-item" style="--delay: 220ms">
+            <aside
+              class="hig-card hig-card-crimson p-6 sm:p-7 space-y-5"
+              aria-label="Kartu Identitas Akademik dan Keahlian"
+            >
+              <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                  <p class="font-mono text-[0.75rem] uppercase tracking-wider text-[#FB7185] font-semibold">
+                    Academic &amp; Cyber Dossier
+                  </p>
+                  <h2 class="text-[1.12rem] font-bold text-[#F4F4F6] mt-0.5">
+                    Universitas Pamulang
+                  </h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#60A5FA]/40 font-mono text-[0.76rem] font-semibold text-[#60A5FA]">
+                  01PPKP001
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-[#191920]/90 border border-white/[0.08] p-3.5">
+                  <p class="text-[0.76rem] text-[#90909E] font-medium">Program Studi</p>
+                  <p class="text-[0.92rem] font-bold text-[#F4F4F6] mt-1">
+                    Pendidikan Pancasila &amp; Kewarganegaraan
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-[#191920]/90 border border-white/[0.08] p-3.5">
+                  <p class="text-[0.76rem] text-[#90909E] font-medium">Fokus Keahlian</p>
+                  <p class="text-[0.92rem] font-bold text-[#FB7185] mt-1">
+                    Agama · IT &amp; Bug Hunter
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-[#191920]/90 border border-white/[0.08] p-3.5">
+                  <p class="text-[0.76rem] text-[#90909E] font-medium">Domisili</p>
+                  <p class="text-[0.92rem] font-bold text-[#F4F4F6] mt-1">
+                    Meruya Utara, Jakarta Barat
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-[#191920]/90 border border-white/[0.08] p-3.5">
+                  <p class="text-[0.76rem] text-[#90909E] font-medium">Utilitas Terpasang</p>
+                  <p class="text-[0.92rem] font-bold text-[#60A5FA] mt-1">
+                    15 Kolom All-Downloader
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-black/40 border border-white/[0.08] p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-mono text-[0.75rem] text-[#90909E]">ARSITEKTUR SISTEM</p>
+                  <p class="font-mono text-[0.82rem] text-[#F4F4F6] truncate mt-0.5">
+                    Apple HIG · Supabase RLS · Edge Proxy
+                  </p>
+                </div>
+                <a
+                  href="https://github.com/whoiskhuzaifi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hig-btn hig-btn-secondary py-2 px-3.5 text-[0.82rem] shrink-0"
+                >
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. TENTANG SAYA & LATAR BELAKANG (`Profile.md` Lengkap)
+           ==================================================================== -->
+      <section
+        id="about"
+        aria-labelledby="about-heading"
+        class="reveal-on-scroll space-y-8"
+      >
+        <div class="max-w-3xl space-y-2">
+          <p class="font-mono text-[0.8rem] font-semibold uppercase tracking-wider text-[#FB7185]">
+            Profil &amp; Perjalanan
+          </p>
+          <h2
+            id="about-heading"
+            class="text-[1.75rem] sm:text-[2.25rem] font-extrabold tracking-tight text-[#F4F4F6]"
+          >
+            Tentang Saya &amp; Latar Belakang
+          </h2>
+          <p class="text-[#B8B8C3] text-[1rem]">
+            Identitas akademik lengkap serta perjalanan mempelajari teknologi informasi sejak
+            usia sekolah dasar hingga kembali bangkit di bangku perkuliahan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Kartu Biodata Resmi -->
+          <div class="lg:col-span-6 hig-card p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 pb-4 mb-2 border-b border-white/10">
+              <h3 class="text-[1.15rem] font-bold text-[#F4F4F6]">Biodata Lengkap</h3>
+              <span class="font-mono text-[0.76rem] text-[#60A5FA] bg-[#2563EB]/15 border border-[#60A5FA]/30 px-2.5 py-1 rounded-full">
+                FKIP · UNPAM
+              </span>
+            </div>
+            <dl id="biodata-list" class="divide-y divide-white/[0.06]"></dl>
+          </div>
+
+          <!-- Kartu Cerita Latar Belakang & Timeline -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="hig-card p-6 sm:p-7 space-y-4">
+              <h3 class="text-[1.15rem] font-bold text-[#F4F4F6]">
+                Cerita Perjalanan Belajar IT
+              </h3>
+              <div id="story-paragraphs" class="space-y-3.5"></div>
+            </div>
+
+            <div class="hig-card p-6 sm:p-7 space-y-5">
+              <h3 class="text-[1.08rem] font-bold text-[#F4F4F6]">
+                Jejak Waktu Perkembangan
+              </h3>
+              <div id="story-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. SHOWCASE HASIL PROJECT TUGAS (5 Proyek HCDT + Supabase Dinamis)
+           ==================================================================== -->
+      <section
+        id="projects"
+        aria-labelledby="projects-heading"
+        class="reveal-on-scroll space-y-7"
+      >
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <p class="font-mono text-[0.8rem] font-semibold uppercase tracking-wider text-[#FB7185]">
+                Karya Akademik HCDT
+              </p>
+              <span
+                id="projects-sync-badge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/10 text-[0.75rem] font-semibold text-[#B8B8C3]"
+              >
+                <span class="status-dot status-dot-loading"></span>
+                <span>Memuat Data…</span>
+              </span>
+            </div>
+            <h2
+              id="projects-heading"
+              class="text-[1.75rem] sm:text-[2.25rem] font-extrabold tracking-tight text-[#F4F4F6]"
+            >
+              Showcase Hasil Project Tugas
+            </h2>
+            <p class="text-[#B8B8C3] text-[1rem]">
+              Lima karya tugas perkuliahan berbasis pendekatan
+              <em>Human-Centered Design Thinking (HCDT)</em> dalam format wawancara YouTube
+              dan animasi edukasi Instagram Reels.
+            </p>
+          </div>
+
+          <!-- Segmented Filter (`segmented-controls.md`) -->
+          <div
+            id="project-filter-tabs"
+            class="hig-segmented"
+            role="tablist"
+            aria-label="Filter Mata Kuliah Proyek"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-project-filter="all"
+              class="hig-segment-btn is-active"
+            >
+              Semua (5)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-project-filter="pancasila"
+              class="hig-segment-btn"
+            >
+              MK Pancasila
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-project-filter="agama"
+              class="hig-segment-btn"
+            >
+              MK Agama
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-project-filter="keguruan"
+              class="hig-segment-btn"
+            >
+              Profesi Keguruan
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid 5 Kartu Proyek -->
+        <div
+          id="projects-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </section>
+
+      <!-- ====================================================================
+           4. FITUR DOWNLOADER 15 PLATFORMS (`freeapi.pro/alldl` + `alldl-proxy`)
+           ==================================================================== -->
+      <section
+        id="downloader"
+        aria-labelledby="downloader-heading"
+        class="reveal-on-scroll space-y-7"
+      >
+        <div class="hig-card hig-card-crimson p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div class="space-y-2 max-w-3xl">
+              <div class="inline-flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#E11D48] text-white font-mono text-[0.75rem] font-bold">
+                  15 KOLOM MANDIRI
+                </span>
+                <span class="px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#60A5FA]/35 font-mono text-[0.75rem] font-semibold text-[#60A5FA]">
+                  API: freeapi.pro/alldl × Supabase Edge Proxy
+                </span>
+              </div>
+              <h2
+                id="downloader-heading"
+                class="text-[1.75rem] sm:text-[2.3rem] font-extrabold tracking-tight text-[#F4F4F6]"
+              >
+                All-in-One Downloader — 15 Platforms
+              </h2>
+              <p class="text-[#B8B8C3] text-[1rem] leading-relaxed">
+                Setiap platform memiliki satu kolom ekstraktor khusus lengkap dengan kolom
+                tautan, tombol tempel cepat, tombol unduh, indikator status waktu nyata,
+                serta proteksi pop-up diagnostik apabila terjadi kendala jaringan atau CORS.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                id="test-error-modal-btn"
+                class="hig-btn hig-btn-secondary text-[0.85rem]"
+              >
+                <svg
+                  class="w-4 h-4 text-[#60A5FA]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <span>Uji Pop-Up Error HIG</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toolbar Filter Kategori & Pencarian Cepat 15 Platform -->
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-2 border-t border-white/10">
+            <div
+              id="platform-filter-tabs"
+              class="hig-segmented"
+              role="tablist"
+              aria-label="Filter Kategori Platform Downloader"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-platform-cat="all"
+                class="hig-segment-btn is-active"
+              >
+                Semua (15)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-platform-cat="video"
+                class="hig-segment-btn"
+              >
+                Video
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-platform-cat="social"
+                class="hig-segment-btn"
+              >
+                Sosial Media
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-platform-cat="audio"
+                class="hig-segment-btn"
+              >
+                Musik &amp; Audio
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-platform-cat="utility"
+                class="hig-segment-btn"
+              >
+                Template &amp; File
+              </button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+              <label for="platform-search-input" class="sr-only">
+                Cari nama platform downloader
+              </label>
+              <input
+                id="platform-search-input"
+                type="search"
+                placeholder="Cari platform (misal: TikTok, Spotify)…"
+                class="hig-input pl-10 text-[0.88rem]"
+              />
+              <svg
+                class="w-4 h-4 text-[#90909E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+          </div>
+
+          <p
+            id="downloader-visible-count"
+            class="font-mono text-[0.78rem] text-[#90909E]"
+            aria-live="polite"
+          >
+            Menampilkan 15 dari 15 kolom platform
+          </p>
+        </div>
+
+        <!-- 15 Kolom Downloader (1 Platform = 1 Kolom Mandiri) -->
+        <div id="downloader-grid" class="downloader-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           5. TENTANG WEBSITE INI (100% Buatan Agent AI Antigravity)
+           ==================================================================== -->
+      <section
+        id="about-site"
+        aria-labelledby="about-site-heading"
+        class="reveal-on-scroll space-y-8"
+      >
+        <div class="hig-card p-6 sm:p-9 space-y-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
+            <div class="space-y-2 max-w-3xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/20 border border-[#60A5FA]/40 font-mono text-[0.76rem] font-semibold text-[#60A5FA]">
+                100% AUTONOMOUS AI ENGINEERING
+              </span>
+              <h2
+                id="about-site-heading"
+                class="text-[1.7rem] sm:text-[2.2rem] font-extrabold tracking-tight text-[#F4F4F6]"
+              >
+                Website Ini 100% Dibuat oleh Agent AI Antigravity
+              </h2>
+              <p class="text-[#B8B8C3] text-[1rem] leading-relaxed">
+                Seluruh perancangan antarmuka, penulisan kode sumber, skema keamanan database,
+                hingga audit aksesibilitas pada website ini dikerjakan secara otomatis oleh
+                <strong class="text-[#F4F4F6]">Agent AI Google Antigravity</strong> menggunakan
+                panduan resmi <code class="font-mono text-[#FB7185]">apple-design-skill</code>
+                (Apple Human Interface Guidelines).
+              </p>
+            </div>
+          </div>
+
+          <!-- Bahasa Pemrograman & Tech Stack -->
+          <div class="space-y-4">
+            <h3 class="text-[1.12rem] font-bold text-[#F4F4F6]">
+              Bahasa Pemrograman &amp; Teknologi yang Digunakan
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#FB7185]">01 · HTML5 SEMANTIK &amp; ARIA</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Struktur Dokumen Aksesibel</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Dibangun dengan landmark HTML5 semantik, dukungan navigasi papan ketik penuh,
+                  label pembaca layar, serta struktur statis yang langsung siap di-deploy ke GitHub Pages.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#60A5FA]">02 · CSS3 &amp; TAILWIND CSS</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Apple HIG Dark Mode &amp; Liquid Glass</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Mengombinasikan sistem token warna Hitam-Merah-Biru berstandar kontras WCAG AA/AAA,
+                  material Liquid Glass pada lapisan navigasi &amp; modal, serta animasi GPU 60fps.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#FB7185]">03 · JAVASCRIPT ES2024 MODULES</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Mesin Interaksi &amp; 15 Downloader</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Mengelola 15 kolom downloader independen dengan <code class="font-mono">AbortController</code>,
+                  deteksi koneksi lambat (lag state), tempel clipboard otomatis, dan modal diagnostik.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#60A5FA]">04 · POSTGRESQL &amp; SUPABASE JS</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Backend Real-Time &amp; RLS</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Menggunakan <code class="font-mono">@supabase/supabase-js</code> dengan Row Level Security (RLS)
+                  pada tabel <code class="font-mono">projects</code>, <code class="font-mono">messages</code>,
+                  dan <code class="font-mono">download_logs</code>.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#FB7185]">05 · TYPESCRIPT / DENO EDGE</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Edge Function Proxy Bebas CORS</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Menyediakan fungsi serverless <code class="font-mono">alldl-proxy</code> di Supabase Edge
+                  untuk menjembatani browser dengan API <code class="font-mono">freeapi.pro/alldl</code> tanpa kendala CORS.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#191920] border border-white/[0.08] p-5 space-y-2">
+                <p class="font-mono text-[0.78rem] font-bold text-[#60A5FA]">06 · GITHUB ACTIONS CI/CD</p>
+                <h4 class="text-[1rem] font-bold text-[#F4F4F6]">Otomasi Deploy GitHub Pages</h4>
+                <p class="text-[0.88rem] text-[#B8B8C3] leading-relaxed">
+                  Dilengkapi konfigurasi <code class="font-mono">.nojekyll</code> dan workflow
+                  <code class="font-mono">deploy-pages.yml</code> agar situs langsung tayang setiap kali kode di-push.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alur Proses Pembuatan Otomatis -->
+          <div class="rounded-2xl bg-black/40 border border-white/10 p-5 sm:p-6 space-y-4">
+            <h3 class="text-[1.05rem] font-bold text-[#F4F4F6]">
+              Ringkasan Proses Pembuatan Otomatis oleh Agent AI Antigravity
+            </h3>
+            <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-[0.86rem]">
+              <li class="rounded-xl bg-[#121216] border border-white/[0.07] p-3.5">
+                <span class="font-mono font-bold text-[#FB7185] block mb-1">Tahap 1</span>
+                <strong class="text-[#F4F4F6] block mb-1">Instalasi Skill HIG</strong>
+                <span class="text-[#B8B8C3]">Mengunduh repositori <code class="font-mono">apple-design-skill</code> &amp; mengekstrak standar kontras, tipografi, dan Liquid Glass.</span>
+              </li>
+              <li class="rounded-xl bg-[#121216] border border-white/[0.07] p-3.5">
+                <span class="font-mono font-bold text-[#60A5FA] block mb-1">Tahap 2</span>
+                <strong class="text-[#F4F4F6] block mb-1">Sintesis Data Profil</strong>
+                <span class="text-[#B8B8C3]">Memetakan seluruh biodata, cerita perjalanan IT, 5 proyek HCDT, kontak, dan dedikasi dari <code class="font-mono">Profile.md</code>.</span>
+              </li>
+              <li class="rounded-xl bg-[#121216] border border-white/[0.07] p-3.5">
+                <span class="font-mono font-bold text-[#FB7185] block mb-1">Tahap 3</span>
+                <strong class="text-[#F4F4F6] block mb-1">Arsitektur Supabase</strong>
+                <span class="text-[#B8B8C3]">Merancang skema SQL berproteksi RLS serta Edge Function <code class="font-mono">alldl-proxy</code> dalam TypeScript/Deno.</span>
+              </li>
+              <li class="rounded-xl bg-[#121216] border border-white/[0.07] p-3.5">
+                <span class="font-mono font-bold text-[#60A5FA] block mb-1">Tahap 4</span>
+                <strong class="text-[#F4F4F6] block mb-1">Engineering UI 60fps</strong>
+                <span class="text-[#B8B8C3]">Membangun 15 kolom downloader responsif, skeleton loading, indikator lag, dan pop-up error bergaya Apple HIG.</span>
+              </li>
+              <li class="rounded-xl bg-[#121216] border border-white/[0.07] p-3.5">
+                <span class="font-mono font-bold text-[#34D399] block mb-1">Tahap 5</span>
+                <strong class="text-[#F4F4F6] block mb-1">Audit 5-Lensa HIG</strong>
+                <span class="text-[#B8B8C3]">Memverifikasi rasio kontras matematis, area sentuh minimal 44×44 pt di HP, dan kepatuhan Reduced Motion.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. KONTAK, SOSIAL MEDIA & BUKU TAMU SUPABASE (`messages`)
+           ==================================================================== -->
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        class="reveal-on-scroll space-y-8"
+      >
+        <div class="max-w-3xl space-y-2">
+          <p class="font-mono text-[0.8rem] font-semibold uppercase tracking-wider text-[#FB7185]">
+            Jejaring &amp; Komunikasi
+          </p>
+          <h2
+            id="contact-heading"
+            class="text-[1.75rem] sm:text-[2.25rem] font-extrabold tracking-tight text-[#F4F4F6]"
+          >
+            Kontak, Sosial Media &amp; Buku Tamu
+          </h2>
+          <p class="text-[#B8B8C3] text-[1rem]">
+            Terhubung langsung melalui seluruh kanal sosial media resmi atau tinggalkan
+            pesan publik yang tersimpan langsung ke database Supabase.
+          </p>
+        </div>
+
+        <!-- Grid 8 Kartu Kontak & Sosial Media dari `Profile.md` -->
+        <div
+          id="contacts-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        ></div>
+
+        <!-- Buku Tamu / Form Pesan Langsung Terintegrasi Supabase -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-2">
+          <!-- Form Kirim Pesan -->
+          <div class="lg:col-span-6 hig-card p-6 sm:p-7 space-y-5">
+            <div>
+              <h3 class="text-[1.15rem] font-bold text-[#F4F4F6]">
+                Kirim Pesan / Guestbook
+              </h3>
+              <p class="text-[0.9rem] text-[#B8B8C3] mt-1">
+                Pesan Anda disimpan ke tabel <code class="font-mono text-[#60A5FA]">messages</code>
+                di Supabase dengan perlindungan Row Level Security.
+              </p>
+            </div>
+
+            <form id="guestbook-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="gb-name" class="block text-[0.84rem] font-semibold text-[#F4F4F6] mb-1.5">
+                    Nama Lengkap <span class="text-[#FB7185]">*</span>
+                  </label>
+                  <input
+                    id="gb-name"
+                    name="senderName"
+                    type="text"
+                    required
+                    maxlength="80"
+                    placeholder="Contoh: Budi Santoso"
+                    class="hig-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="gb-topic" class="block text-[0.84rem] font-semibold text-[#F4F4F6] mb-1.5">
+                    Topik Pesan
+                  </label>
+                  <select id="gb-topic" name="topic" class="hig-input">
+                    <option value="Dukungan">Dukungan &amp; Apresiasi</option>
+                    <option value="Kolaborasi IT">Kolaborasi IT / Bug Hunting</option>
+                    <option value="Diskusi Kampus">Diskusi Kampus / PPKn</option>
+                    <option value="Laporan Bug">Laporan Bug Website</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="gb-contact" class="block text-[0.84rem] font-semibold text-[#F4F4F6] mb-1.5">
+                  Email atau Instagram (Opsional)
+                </label>
+                <input
+                  id="gb-contact"
+                  name="senderContact"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Contoh: @username atau nama@email.com"
+                  class="hig-input"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gb-message" class="text-[0.84rem] font-semibold text-[#F4F4F6]">
+                    Isi Pesan <span class="text-[#FB7185]">*</span>
+                  </label>
+                  <span id="gb-char-count" class="font-mono text-[0.76rem] text-[#90909E]">
+                    0 / 600
+                  </span>
+                </div>
+                <textarea
+                  id="gb-message"
+                  name="message"
+                  rows="4"
+                  required
+                  maxlength="600"
+                  placeholder="Tulis pesan semangat, masukan, atau ajakan diskusi…"
+                  class="hig-textarea"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="gb-submit-btn"
+                class="hig-btn hig-btn-primary w-full"
+              >
+                <span>Kirim Pesan ke Buku Tamu</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Pesan Terbaru Pengunjung -->
+          <div class="lg:col-span-6 hig-card p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+              <h3 class="text-[1.15rem] font-bold text-[#F4F4F6]">
+                Pesan Pengunjung Terbaru
+              </h3>
+              <span class="font-mono text-[0.75rem] text-[#60A5FA]">
+                Supabase · public.messages
+              </span>
+            </div>
+            <div
+              id="guestbook-messages-list"
+              class="space-y-3 max-h-[420px] overflow-y-auto pr-1"
+              aria-live="polite"
+            >
+              <div class="hig-skeleton h-20 w-full"></div>
+              <div class="hig-skeleton h-20 w-full"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         7. UCAPAN TERIMA KASIH (SECTION PALING BAWAH / FOOTER DEDICATION)
+         ====================================================================== -->
+    <footer
+      id="gratitude"
+      aria-labelledby="gratitude-heading"
+      class="relative z-10 border-t border-white/10 bg-gradient-to-b from-[#09090B] to-black pt-16 sm:pt-20 pb-14"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="reveal-on-scroll max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E11D48]/15 border border-[#FB7185]/35 font-mono text-[0.76rem] font-semibold text-[#FB7185]">
+            DEDIKASI &amp; RASA SYUKUR
+          </span>
+          <h2
+            id="gratitude-heading"
+            class="text-[1.8rem] sm:text-[2.35rem] font-extrabold tracking-tight text-[#F4F4F6]"
+          >
+            Ucapan Terima Kasih
+          </h2>
+          <p class="text-[#B8B8C3] text-[1rem] leading-relaxed">
+            Persembahan tulus bagi sosok-sosok terpenting di balik langkah hidup,
+            perkuliahan, dan semangat belajar Utsman Khuzaifi Abdillah.
+          </p>
+        </div>
+
+        <!-- Seluruh Teks Ucapan Terima Kasih `Profile.md` Secara Utuh -->
+        <div
+          id="gratitude-grid"
+          class="reveal-on-scroll grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        ></div>
+
+        <!-- Baris Hak Cipta & Keterangan Bawah -->
+        <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.85rem] text-[#90909E]">
+          <p>
+            &copy; 2026 <strong class="text-[#F4F4F6]">Utsman Khuzaifi Abdillah</strong> ·
+            Mahasiswa PPKn Universitas Pamulang (NIM 261011500076).
+          </p>
+          <p class="font-mono text-[0.78rem] text-[#B8B8C3]">
+            Dirancang 100% oleh Agent AI Antigravity · Apple HIG Verified
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+         APPLE HIG ERROR & DIAGNOSTIC POP-UP MODAL (`alerts.md` & `liquid-glass.md`)
+         ====================================================================== -->
+    <div
+      id="hig-error-modal"
+      class="modal-backdrop"
+      role="alertdialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-message"
+    >
+      <div class="modal-dialog liquid-glass-modal p-6 sm:p-7 space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E11D48]/20 border border-[#FB7185]/40">
+            <span class="w-2 h-2 rounded-full bg-[#FB7185]" aria-hidden="true"></span>
+            <span
+              id="modal-badge"
+              class="font-mono text-[0.75rem] font-semibold uppercase tracking-wider text-[#FB7185]"
+            >
+              Diagnostik Sistem
+            </span>
+          </div>
+
+          <button
+            type="button"
+            id="modal-close-icon"
+            class="hig-btn hig-btn-ghost p-0 w-11 h-11 rounded-full"
+            aria-label="Tutup dialog"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <h3
+            id="modal-title"
+            class="text-[1.22rem] font-extrabold tracking-tight text-[#F4F4F6] leading-snug"
+          >
+            Tindakan Tidak Dapat Diselesaikan
+          </h3>
+          <p id="modal-message" class="text-[0.95rem] text-[#B8B8C3] leading-relaxed"></p>
+        </div>
+
+        <!-- Saran Perbaikan Langsung (`writing.md`: Clear next step, no blame) -->
+        <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5">
+          <p class="text-[0.78rem] font-semibold uppercase tracking-wider text-[#60A5FA] mb-1">
+            Langkah Selanjutnya
+          </p>
+          <p id="modal-suggestion" class="text-[0.88rem] text-[#F4F4F6] leading-relaxed"></p>
+        </div>
+
+        <!-- Progressive Disclosure Detail Teknis (`layout.md`) -->
+        <details id="modal-tech-wrap" hidden class="group text-[0.8rem]">
+          <summary class="cursor-pointer font-mono text-[#90909E] hover:text-[#F4F4F6] select-none py-1">
+            Lihat Detail Diagnostik Teknis
+          </summary>
+          <pre
+            id="modal-tech-code"
+            class="mt-2 p-3 rounded-xl bg-black/60 border border-white/10 font-mono text-[0.75rem] text-[#FB7185] whitespace-pre-wrap break-all"
+          ></pre>
+        </details>
+
+        <!-- Urutan Tombol Apple HIG (`alerts.md`: Cancel di sisi leading/kiri, Primary di sisi trailing/kanan) -->
+        <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+          <button
+            type="button"
+            id="modal-cancel-btn"
+            class="hig-btn hig-btn-secondary flex-1"
+          >
+            Tutup
+          </button>
+          <button
+            type="button"
+            id="modal-primary-btn"
+            class="hig-btn hig-btn-primary flex-1"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-Blocking Status Toast (`feedback.md`) -->
+    <div
+      id="hig-toast"
+      class="hig-toast liquid-glass-bar flex items-center gap-2.5"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="w-2 h-2 rounded-full bg-[#60A5FA]" aria-hidden="true"></span>
+      <span id="hig-toast-text">Tersalin ke papan klip.</span>
+    </div>
+
+    <!-- Entrypoint Aplikasi ES Module -->
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Agent local skills & Supabase CLI temp cache
+.agents/
+supabase/.temp/
+
+# Node / Build artifacts (if optional bundler is used)
+node_modules/
+dist/

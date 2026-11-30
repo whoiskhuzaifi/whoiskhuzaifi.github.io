@@ -1,0 +1,736 @@
+/* ============================================================================
+   APPLE HUMAN INTERFACE GUIDELINES (HIG) DESIGN SYSTEM
+   Portfolio & 15-Platform Downloader — Utsman Khuzaifi Abdillah
+   Palette: Dominant Obsidian Black (#09090B / #000000) & Garuda Crimson (#E11D48 / #DC2626)
+            Accent Signal Blue (#2563EB / #3B82F6 / #60A5FA)
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* 1. Semantic Surfaces (Apple Dark Mode Base vs Elevated Hierarchy) */
+  --bg-canvas: #09090b;
+  --bg-canvas-deep: #000000;
+  --bg-surface-1: #121216;
+  --bg-surface-2: #191920;
+  --bg-surface-3: #22222b;
+
+  /* 2. Semantic Foregrounds (WCAG AA/AAA Verified on #09090B & #121216) */
+  --text-primary: #f4f4f6;    /* 18.08:1 on canvas, 17.02:1 on surface-1 */
+  --text-secondary: #b8b8c3;  /* 9.96:1 on canvas, 9.38:1 on surface-1 */
+  --text-tertiary: #90909e;   /* 6.24:1 on canvas, 5.87:1 on surface-1, 5.38:1 on surface-2 */
+
+  /* 3. Brand Crimson (Primary Identity & Primary Actions) */
+  --crimson-solid: #e11d48;      /* 4.70:1 with #FFFFFF button label */
+  --crimson-solid-hover: #be123c;/* 6.32:1 with #FFFFFF */
+  --crimson-deep: #dc2626;       /* 4.83:1 with #FFFFFF */
+  --crimson-text: #fb7185;       /* 7.21:1 on #121216 for readable crimson labels */
+  --crimson-tint: rgba(225, 29, 72, 0.14);
+  --crimson-border: rgba(244, 63, 94, 0.34);
+
+  /* 4. Signal Blue (Links, Active Navigation, Live Telemetry, Focus Rings) */
+  --blue-solid: #2563eb;         /* 5.17:1 with #FFFFFF button/badge label */
+  --blue-accent: #3b82f6;        /* 5.44:1 on #121216 */
+  --blue-text: #60a5fa;          /* 8.15:1 on #121216 for text links & active states */
+  --blue-tint: rgba(59, 130, 246, 0.14);
+  --blue-border: rgba(96, 165, 250, 0.38);
+
+  /* 5. Status & Separators */
+  --emerald-text: #34d399;       /* 9.8:1 on #121216 */
+  --amber-text: #fbbf24;         /* 11.4:1 on #121216 */
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: rgba(255, 255, 255, 0.15);
+
+  /* 6. Typography & Radii */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-pill: 9999px;
+
+  /* 7. Precision Apple Spring Curves (60fps GPU-only) */
+  --ease-apple-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Accessibility: Increase Contrast System Adaptation (`color.md` & `dark-mode.md`) */
+@media (prefers-contrast: more) {
+  :root {
+    --bg-canvas: #000000;
+    --bg-surface-1: #0d0d11;
+    --bg-surface-2: #16161d;
+    --text-primary: #ffffff;
+    --text-secondary: #e4e4ec;
+    --text-tertiary: #bdbdc9;
+    --hairline: rgba(255, 255, 255, 0.28);
+    --hairline-strong: rgba(255, 255, 255, 0.45);
+    --crimson-border: rgba(251, 113, 133, 0.7);
+    --blue-border: rgba(96, 165, 250, 0.75);
+  }
+}
+
+/* Base Reset & Smooth Typography (`typography.md`: mobile default 17px, min >= 12px) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 1.0625rem; /* 17px Apple HIG mobile reading standard */
+  line-height: 1.55;
+  overflow-x: hidden;
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 1rem; /* 16px comfortable desktop scale */
+  }
+}
+
+/* Subtle Ambient Mesh (Pure CSS static radial gradients — 0ms GPU repaint cost) */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(62rem 36rem at 12% -6%, rgba(225, 29, 72, 0.16), transparent 65%),
+    radial-gradient(50rem 32rem at 88% 8%, rgba(37, 99, 235, 0.12), transparent 62%),
+    radial-gradient(48rem 34rem at 50% 100%, rgba(220, 38, 38, 0.1), transparent 70%);
+}
+
+/* Keyboard Accessibility Focus Ring (`accessibility.md` & `keyboards.md`) */
+:focus-visible {
+  outline: 2.5px solid var(--blue-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--radius-control);
+  background: var(--blue-solid);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-apple-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ============================================================================
+   LIQUID GLASS FUNCTIONAL LAYER (`liquid-glass.md`: Navbar, Quick Dock, Modal)
+   ============================================================================ */
+.liquid-glass-bar {
+  background: rgba(12, 12, 16, 0.72);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+    0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Scroll-edge luminosity shift when content scrolls beneath floating navbar */
+.liquid-glass-bar.is-scrolled {
+  background: rgba(9, 9, 12, 0.84);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+    0 20px 44px -10px rgba(0, 0, 0, 0.82);
+}
+
+.liquid-glass-modal {
+  background: rgba(18, 18, 24, 0.86);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+    0 28px 70px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Accessibility: Reduce Transparency Fallback (`liquid-glass.md` Rule 5) */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .liquid-glass-bar,
+  .liquid-glass-bar.is-scrolled,
+  .liquid-glass-modal {
+    background: #101015;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================================
+   ELEVATED CONTENT LAYER MATERIALS (`liquid-glass.md`: Standard Materials, No Stacked Blur)
+   ============================================================================ */
+.hig-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(24, 24, 31, 0.92) 0%, rgba(16, 16, 21, 0.96) 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 12px 30px -14px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 0.26s var(--ease-apple-out),
+    border-color 0.26s var(--ease-apple-out),
+    box-shadow 0.26s var(--ease-apple-out);
+}
+
+@media (hover: hover) {
+  .hig-card-interactive:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: var(--hairline-strong);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.09) inset,
+      0 20px 38px -16px rgba(0, 0, 0, 0.8);
+  }
+}
+
+.hig-card-crimson {
+  border-color: rgba(225, 29, 72, 0.26);
+  background:
+    radial-gradient(28rem 16rem at 100% 0%, rgba(225, 29, 72, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(24, 20, 25, 0.95) 0%, rgba(15, 14, 18, 0.98) 100%);
+}
+
+/* ============================================================================
+   APPLE HIG CONTROLS & HIT TARGETS (>= 44x44px Mobile Minimum)
+   ============================================================================ */
+.hig-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0.68rem 1.2rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition:
+    transform 0.16s var(--ease-apple-out),
+    background-color 0.2s var(--ease-apple-out),
+    border-color 0.2s var(--ease-apple-out),
+    box-shadow 0.2s var(--ease-apple-out),
+    opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mandatory tactile press state (`buttons.md › Best practices`) */
+.hig-btn:active:not(:disabled),
+.hig-pressable:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.hig-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+/* Role: Primary Action (Garuda Crimson — #E11D48 + #FFFFFF = 4.70:1 WCAG AA) */
+.hig-btn-primary {
+  background-color: var(--crimson-solid);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 22px -6px rgba(225, 29, 72, 0.5);
+}
+
+@media (hover: hover) {
+  .hig-btn-primary:hover:not(:disabled) {
+    background-color: var(--crimson-solid-hover);
+    box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.65);
+  }
+}
+
+/* Role: Secondary Elevated Control */
+.hig-btn-secondary {
+  background-color: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-color: var(--hairline-strong);
+}
+
+@media (hover: hover) {
+  .hig-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-surface-3);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+}
+
+/* Role: Signal Blue Action / Active Link Button (#2563EB + #FFFFFF = 5.17:1 WCAG AA) */
+.hig-btn-blue {
+  background-color: var(--blue-solid);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 22px -6px rgba(37, 99, 235, 0.48);
+}
+
+@media (hover: hover) {
+  .hig-btn-blue:hover:not(:disabled) {
+    background-color: #1d4ed8;
+  }
+}
+
+/* Ghost / Subtle Utility Button (Paste, Copy, Cancel) */
+.hig-btn-ghost {
+  background-color: rgba(255, 255, 255, 0.045);
+  color: var(--text-secondary);
+  border-color: var(--hairline);
+}
+
+@media (hover: hover) {
+  .hig-btn-ghost:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: var(--text-primary);
+  }
+}
+
+/* Segmented Filter Controls (`segmented-controls.md`) */
+.hig-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+}
+
+.hig-segment-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-apple-out),
+    color 0.2s var(--ease-apple-out),
+    transform 0.15s var(--ease-apple-out);
+}
+
+.hig-segment-btn:hover {
+  color: var(--text-primary);
+}
+
+.hig-segment-btn[aria-selected="true"],
+.hig-segment-btn.is-active {
+  background: var(--blue-solid);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.55);
+}
+
+/* Text Fields (`text-fields.md` & `entering-data.md`) */
+.hig-input,
+.hig-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-surface-2);
+  border: 1px solid var(--hairline-strong);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition:
+    border-color 0.2s var(--ease-apple-out),
+    box-shadow 0.2s var(--ease-apple-out),
+    background-color 0.2s ease;
+}
+
+.hig-input::placeholder,
+.hig-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.hig-input:focus,
+.hig-textarea:focus {
+  outline: none;
+  background-color: #1e1e27;
+  border-color: var(--blue-text);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.hig-input.is-invalid,
+.hig-textarea.is-invalid {
+  border-color: var(--crimson-text);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+}
+
+/* ============================================================================
+   NAVBAR LINKS & ACTIVE STATUS
+   ============================================================================ */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 11px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.is-active {
+  color: var(--blue-text);
+  background-color: var(--blue-tint);
+}
+
+/* ============================================================================
+   ANIMATION SUITE (60fps GPU Transforms & Opacity Only)
+   ============================================================================ */
+
+/* 1. Entrance Motion (Initial Load Stagger) */
+.entrance-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: higEntrance 0.72s var(--ease-apple-out) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes higEntrance {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Top Progress / Boot Bar */
+.top-boot-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--crimson-solid), var(--blue-accent), var(--crimson-solid));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s var(--ease-apple-out), opacity 0.35s ease;
+}
+
+.top-boot-bar.is-loading {
+  opacity: 1;
+  animation: bootSweep 1.6s var(--ease-apple-out) infinite;
+}
+
+@keyframes bootSweep {
+  0% {
+    transform: scaleX(0.08) translateX(0%);
+  }
+  50% {
+    transform: scaleX(0.65) translateX(35%);
+  }
+  100% {
+    transform: scaleX(0.98) translateX(100%);
+  }
+}
+
+/* 2. Scroll Reveal Animation (`IntersectionObserver`) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.62s var(--ease-apple-out),
+    transform 0.62s var(--ease-apple-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Feature Click Micro-Interaction Ripple */
+.click-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: scale(0);
+  animation: higRipple 0.52s var(--ease-apple-out) forwards;
+}
+
+@keyframes higRipple {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* 4. Loading Skeleton & Lag State Animation (`loading.md`) */
+.hig-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-surface-2);
+  border-radius: 12px;
+}
+
+.hig-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.075) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.45s infinite;
+}
+
+@keyframes skeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hig-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  animation: higSpin 0.72s linear infinite;
+  flex-shrink: 0;
+}
+
+.hig-spinner-blue {
+  border-color: rgba(96, 165, 250, 0.25);
+  border-top-color: var(--blue-text);
+}
+
+@keyframes higSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Slow Connection / Lag Indicator Banner */
+.lag-banner {
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.09);
+  color: var(--amber-text);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.82rem;
+  animation: subtlePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.76;
+  }
+}
+
+/* 5. Apple HIG Error & Preview Modal Transitions */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease-apple-out), visibility 0.22s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 24px;
+  transform: scale(0.94) translate3d(0, 10px, 0);
+  transition: transform 0.26s var(--ease-apple-out);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* ============================================================================
+   15-PLATFORM DOWNLOADER GRID (1 Platform = 1 Dedicated Column)
+   ============================================================================ */
+.downloader-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .downloader-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .downloader-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.platform-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  min-height: 256px;
+}
+
+.platform-column[data-state="loading"] {
+  border-color: var(--blue-border);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2), 0 16px 34px -14px rgba(37, 99, 235, 0.35);
+}
+
+.platform-column[data-state="success"] {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.platform-column[data-state="error"] {
+  border-color: var(--crimson-border);
+}
+
+/* Status Pill inside each Downloader Column */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.status-dot-ready {
+  background-color: var(--text-tertiary);
+}
+
+.status-dot-loading {
+  background-color: var(--blue-text);
+  box-shadow: 0 0 10px var(--blue-accent);
+}
+
+.status-dot-lag {
+  background-color: var(--amber-text);
+  box-shadow: 0 0 10px var(--amber-text);
+}
+
+.status-dot-success {
+  background-color: var(--emerald-text);
+  box-shadow: 0 0 10px var(--emerald-text);
+}
+
+.status-dot-error {
+  background-color: var(--crimson-text);
+  box-shadow: 0 0 10px var(--crimson-solid);
+}
+
+/* Toast Notification (Non-blocking Feedback per `feedback.md` + Safe Area Inset) */
+.hig-toast {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 140;
+  transform: translate3d(-50%, 24px, 0);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: transform 0.28s var(--ease-apple-out), opacity 0.24s ease;
+}
+
+.hig-toast.is-visible {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+}
+
+/* ============================================================================
+   REDUCED MOTION COMPLIANCE (`accessibility.md` & `motion.md`)
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .entrance-item,
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hig-card,
+  .hig-btn,
+  .modal-dialog,
+  .hig-toast,
+  .click-ripple,
+  .lag-banner,
+  .hig-skeleton::after {
+    animation: none !important;
+    transition: opacity 0.15s linear !important;
+  }
+}

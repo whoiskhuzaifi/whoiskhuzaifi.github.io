@@ -1,0 +1,6 @@
+# Konfigurasi Supabase CLI untuk Edge Functions
+# Catatan penting: `verify_jwt = false` diaktifkan agar publishable key terbaru
+# (`sb_publishable_...`) dari GitHub Pages dapat memanggil `alldl-proxy` tanpa error 401 JWT.
+
+[functions.alldl-proxy]
+verify_jwt = false
