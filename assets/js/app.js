@@ -1,6 +1,4 @@
-// ============================================================================
-// MAIN APPLICATION CONTROLLER — APPLE HIG INTERACTIONS, 15-COL DOWNLOADER & MODAL
-// ============================================================================
+// Pengendali antarmuka portofolio, 15 kolom downloader, buku tamu, dan navigasi
 
 import {
   PROFILE_DATA,
@@ -16,7 +14,6 @@ import {
   requestMediaDownload,
 } from "./supabase-service.js";
 
-// State Aplikasi
 const state = {
   projects: [...FALLBACK_PROJECTS],
   projectSource: "loading",
@@ -24,12 +21,11 @@ const state = {
   activePlatformCategory: "all",
   platformSearchQuery: "",
   downloadStats: {},
-  activeControllers: new Map(), // platformId -> AbortController
+  activeControllers: new Map(),
   lastFocusedElement: null,
   modalPrimaryAction: null,
 };
 
-// Utilitas Escape HTML untuk mencegah XSS pada data dinamis
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -50,9 +46,7 @@ function formatRelativeDate(isoString) {
   }).format(date);
 }
 
-// ============================================================================
-// 1. MICRO-INTERACTION RIPPLE & TOAST FEEDBACK (`feedback.md` & `motion.md`)
-// ============================================================================
+// Efek tekan tombol (ripple) dan notifikasi toast
 function attachRippleDelegation() {
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -60,7 +54,7 @@ function attachRippleDelegation() {
   if (prefersReducedMotion) return;
 
   document.addEventListener("pointerdown", (event) => {
-    const target = event.target.closest(".hig-btn, .hig-segment-btn");
+    const target = event.target.closest(".btn, .segment-btn");
     if (!target || target.disabled) return;
 
     const rect = target.getBoundingClientRect();
@@ -81,8 +75,8 @@ function attachRippleDelegation() {
 
 let toastTimer = null;
 function showToast(message) {
-  const toastEl = document.getElementById("hig-toast");
-  const toastTextEl = document.getElementById("hig-toast-text");
+  const toastEl = document.getElementById("site-toast");
+  const toastTextEl = document.getElementById("site-toast-text");
   if (!toastEl || !toastTextEl) return;
 
   toastTextEl.textContent = message;
@@ -94,10 +88,8 @@ function showToast(message) {
   }, 3200);
 }
 
-// ============================================================================
-// 2. APPLE HIG ERROR / ACTION POP-UP MODAL (`alerts.md` & `modality.md`)
-// ============================================================================
-export function openHigModal({
+// Modal diagnostik error
+export function openErrorModal({
   badge = "Diagnostik Sistem",
   title = "Tindakan Tidak Dapat Diselesaikan",
   message = "Terjadi kendala saat memproses permintaan Anda.",
@@ -107,7 +99,7 @@ export function openHigModal({
   cancelLabel = "Tutup",
   onPrimary = null,
 }) {
-  const backdrop = document.getElementById("hig-error-modal");
+  const backdrop = document.getElementById("site-error-modal");
   if (!backdrop) return;
 
   state.lastFocusedElement = document.activeElement;
@@ -163,8 +155,8 @@ export function openHigModal({
   });
 }
 
-export function closeHigModal() {
-  const backdrop = document.getElementById("hig-error-modal");
+export function closeErrorModal() {
+  const backdrop = document.getElementById("site-error-modal");
   if (!backdrop || !backdrop.classList.contains("is-open")) return;
 
   backdrop.classList.remove("is-open");
@@ -181,37 +173,43 @@ export function closeHigModal() {
 }
 
 function setupModalEvents() {
-  const backdrop = document.getElementById("hig-error-modal");
+  const backdrop = document.getElementById("site-error-modal");
   const cancelBtn = document.getElementById("modal-cancel-btn");
   const primaryBtn = document.getElementById("modal-primary-btn");
   const closeIconBtn = document.getElementById("modal-close-icon");
   const demoModalBtn = document.getElementById("test-error-modal-btn");
 
-  if (cancelBtn) cancelBtn.addEventListener("click", closeHigModal);
-  if (closeIconBtn) closeIconBtn.addEventListener("click", closeHigModal);
+  if (cancelBtn) cancelBtn.addEventListener("click", closeErrorModal);
+  if (closeIconBtn) closeIconBtn.addEventListener("click", closeErrorModal);
 
   if (primaryBtn) {
     primaryBtn.addEventListener("click", () => {
       const action = state.modalPrimaryAction;
-      closeHigModal();
+      closeErrorModal();
       if (typeof action === "function") action();
     });
   }
 
   if (backdrop) {
     backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeHigModal();
+      if (e.target === backdrop) closeErrorModal();
     });
   }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeHigModal();
-      closeMobileMenu();
+      if (backdrop?.classList.contains("is-open")) {
+        closeErrorModal();
+        return;
+      }
+      const mobileDrawer = document.getElementById("mobile-nav-drawer");
+      if (mobileDrawer && !mobileDrawer.hidden) {
+        closeMobileMenu(true);
+      }
       return;
     }
 
-    // Focus trap saat modal terbuka (`accessibility.md › Full Keyboard Access`)
+    // Pertahankan fokus di dalam dialog saat modal terbuka
     if (e.key === "Tab" && backdrop?.classList.contains("is-open")) {
       const focusable = Array.from(
         backdrop.querySelectorAll(
@@ -233,15 +231,15 @@ function setupModalEvents() {
 
   if (demoModalBtn) {
     demoModalBtn.addEventListener("click", () => {
-      openHigModal({
-        badge: "Simulasi Alert Apple HIG",
-        title: "Contoh Pop-Up Diagnostik Sistem",
+      openErrorModal({
+        badge: "Simulasi Pop-Up Error",
+        title: "Contoh Dialog Diagnostik Sistem",
         message:
-          "Modal ini otomatis tampil apabila tautan downloader tidak valid, API freeapi.pro/alldl sibuk, atau terjadi pemblokiran CORS di jaringan.",
+          "Pop-up ini tampil otomatis apabila tautan downloader tidak valid, API freeapi.pro/alldl sedang sibuk, atau terjadi pemblokiran CORS di jaringan.",
         suggestion:
-          "Anda dapat menekan tombol Tutup, klik area luar, atau tekan tombol Esc pada papan ketik.",
+          "Tekan tombol Tutup, klik area di luar dialog, atau tekan tombol Esc pada papan ketik.",
         technicalDetail:
-          "Status: DEMO_MODE · Endpoint: supabase/functions/v1/alldl-proxy -> freeapi.pro/api/alldl",
+          "Status: SIMULASI · Endpoint: supabase/functions/v1/alldl-proxy -> freeapi.pro/api/alldl",
         primaryLabel: "Fokus ke Downloader",
         cancelLabel: "Tutup",
         onPrimary: () => {
@@ -253,22 +251,18 @@ function setupModalEvents() {
   }
 }
 
-// ============================================================================
-// 3. RENDER BIODATA, CERITA LATAR BELAKANG, KONTAK & UCAPAN TERIMA KASIH
-// ============================================================================
+// Render biodata, latar belakang, kontak, dan ucapan terima kasih
 function renderBiodataAndStory() {
   const bioContainer = document.getElementById("biodata-list");
   if (bioContainer) {
     bioContainer.innerHTML = PROFILE_DATA.biodata
       .map(
         (item) => `
-        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 py-3 border-b border-white/[0.07] last:border-b-0">
-          <dt class="text-[0.84rem] font-medium text-[#90909E] shrink-0 sm:w-44">${escapeHtml(
-            item.label,
-          )}</dt>
-          <dd class="text-[0.96rem] font-semibold text-[#F4F4F6] sm:text-right ${
-            item.mono ? "font-mono tracking-tight text-[#60A5FA]" : ""
-          }">${escapeHtml(item.value)}</dd>
+        <div class="biodata-row">
+          <dt class="biodata-term">${escapeHtml(item.label)}</dt>
+          <dd class="biodata-val ${item.mono ? "biodata-val--mono" : ""}">
+            ${escapeHtml(item.value)}
+          </dd>
         </div>
       `,
       )
@@ -278,10 +272,7 @@ function renderBiodataAndStory() {
   const storyContainer = document.getElementById("story-paragraphs");
   if (storyContainer) {
     storyContainer.innerHTML = PROFILE_DATA.storyParagraphs
-      .map(
-        (p) =>
-          `<p class="text-[#B8B8C3] leading-relaxed text-[1rem]">${escapeHtml(p)}</p>`,
-      )
+      .map((p) => `<p>${escapeHtml(p)}</p>`)
       .join("");
   }
 
@@ -289,27 +280,12 @@ function renderBiodataAndStory() {
   if (timelineContainer) {
     timelineContainer.innerHTML = PROFILE_DATA.timeline
       .map(
-        (step, idx) => `
-        <div class="relative pl-7 pb-6 last:pb-0">
-          ${
-            idx < PROFILE_DATA.timeline.length - 1
-              ? `<span class="absolute left-[9px] top-5 bottom-0 w-px bg-gradient-to-b from-[#E11D48] to-[#2563EB]/40" aria-hidden="true"></span>`
-              : ""
-          }
-          <span class="absolute left-0 top-1.5 w-[19px] h-[19px] rounded-full bg-[#121216] border-2 ${
-            idx === PROFILE_DATA.timeline.length - 1
-              ? "border-[#60A5FA] shadow-[0_0_12px_rgba(59,130,246,0.6)]"
-              : "border-[#E11D48]"
-          }" aria-hidden="true"></span>
-          <span class="inline-block font-mono text-[0.78rem] font-semibold uppercase tracking-wider text-[#FB7185] mb-1">
-            ${escapeHtml(step.year)}
-          </span>
-          <h4 class="text-[1.02rem] font-bold text-[#F4F4F6] mb-1">${escapeHtml(
-            step.title,
-          )}</h4>
-          <p class="text-[0.92rem] text-[#B8B8C3] leading-relaxed">${escapeHtml(
-            step.detail,
-          )}</p>
+        (step) => `
+        <div class="timeline-item">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <span class="timeline-year">${escapeHtml(step.year)}</span>
+          <h4 class="timeline-title">${escapeHtml(step.title)}</h4>
+          <p class="timeline-detail">${escapeHtml(step.detail)}</p>
         </div>
       `,
       )
@@ -324,43 +300,36 @@ function renderContacts() {
   grid.innerHTML = PROFILE_DATA.contacts
     .map(
       (c) => `
-      <article class="hig-card hig-card-interactive p-4 sm:p-5 flex flex-col justify-between gap-4">
-        <div class="flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-[#191920] border border-white/10 flex items-center justify-center text-[#FB7185] shrink-0">
-            <div class="w-5 h-5">${c.icon}</div>
-          </div>
-          <div class="min-w-0 flex-1">
-            <h3 class="text-[0.98rem] font-bold text-[#F4F4F6] leading-snug">${escapeHtml(
-              c.name,
-            )}</h3>
-            <p class="text-[0.84rem] font-mono text-[#B8B8C3] break-all mt-0.5">${escapeHtml(
-              c.handle,
-            )}</p>
+      <article class="contact-row">
+        <div class="contact-row-top">
+          <div class="contact-icon-box">${c.icon}</div>
+          <div class="contact-info">
+            <h3 class="contact-name">${escapeHtml(c.name)}</h3>
+            <p class="contact-handle">${escapeHtml(c.handle)}</p>
           </div>
         </div>
-        <div class="flex items-center gap-2.5 pt-1">
+        <div class="contact-actions">
           <a
             href="${escapeHtml(c.url)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="hig-btn hig-btn-secondary flex-1 text-[0.86rem]"
+            class="btn btn-secondary btn-sm"
             aria-label="${escapeHtml(c.actionLabel)} ${escapeHtml(c.name)}"
           >
-            <span>${escapeHtml(c.actionLabel)}</span>
-            <svg class="w-4 h-4 text-[#60A5FA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            ${escapeHtml(c.actionLabel)}
           </a>
           ${
             c.copyValue
               ? `
             <button
               type="button"
-              class="hig-btn hig-btn-ghost px-3"
+              class="btn btn-ghost btn-sm"
               data-copy="${escapeHtml(c.copyValue)}"
               data-copy-label="${escapeHtml(c.name)}"
               aria-label="Salin ${escapeHtml(c.name)}"
               title="Salin ${escapeHtml(c.name)}"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Salin
             </button>
           `
               : ""
@@ -378,7 +347,7 @@ function renderContacts() {
     const label = copyBtn.getAttribute("data-copy-label") || "Kontak";
     try {
       await navigator.clipboard.writeText(text);
-      showToast(`${label} berhasil disalin ke papan klip.`);
+      showToast(`${label} disalin ke papan klip.`);
     } catch {
       showToast(`${label}: ${text}`);
     }
@@ -392,45 +361,31 @@ function renderGratitudeSection() {
   listEl.innerHTML = PROFILE_DATA.gratitudeItems
     .map(
       (item, index) => `
-      <article class="hig-card ${
-        item.featured ? "hig-card-crimson" : ""
-      } p-5 sm:p-6 flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-2 text-[0.78rem] font-mono font-semibold uppercase tracking-wider ${
-            item.featured ? "text-[#FB7185]" : "text-[#60A5FA]"
-          }">
-            <span class="w-1.5 h-1.5 rounded-full ${
-              item.featured ? "bg-[#FB7185]" : "bg-[#60A5FA]"
-            }" aria-hidden="true"></span>
-            ${escapeHtml(item.recipient)}
-          </span>
-          <span class="font-mono text-[0.76rem] text-[#90909E]">0${index + 1}</span>
+      <article class="gratitude-item ${item.featured ? "gratitude-item--featured" : ""}">
+        <div class="gratitude-head">
+          <span class="gratitude-recipient">${escapeHtml(item.recipient)}</span>
+          <span class="gratitude-num">0${index + 1}</span>
         </div>
-        <p class="text-[0.98rem] sm:text-[1.02rem] text-[#F4F4F6] leading-relaxed font-medium">
-          “${escapeHtml(item.text)}”
-        </p>
+        <p class="gratitude-quote">"${escapeHtml(item.text)}"</p>
       </article>
     `,
     )
     .join("");
 }
 
-// ============================================================================
-// 4. SHOWCASE 5 PROYEK TUGAS (SINKRON DENGAN TABEL `projects` SUPABASE)
-// ============================================================================
+// Showcase 5 proyek tugas (sinkron dengan Supabase atau seed lokal)
 function renderProjectsSkeleton() {
   const grid = document.getElementById("projects-grid");
   if (!grid) return;
 
-  grid.innerHTML = Array.from({ length: 5 })
+  grid.innerHTML = Array.from({ length: 4 })
     .map(
       () => `
-      <div class="hig-card p-5 flex flex-col gap-4" aria-hidden="true">
-        <div class="hig-skeleton h-44 w-full"></div>
-        <div class="hig-skeleton h-4 w-1/3"></div>
-        <div class="hig-skeleton h-6 w-4/5"></div>
-        <div class="hig-skeleton h-12 w-full"></div>
-        <div class="hig-skeleton h-11 w-full mt-auto"></div>
+      <div class="project-card" aria-hidden="true">
+        <div class="skeleton skeleton-h-44"></div>
+        <div class="skeleton skeleton-h-4 skeleton-w-50"></div>
+        <div class="skeleton skeleton-h-6 skeleton-w-80"></div>
+        <div class="skeleton skeleton-h-12"></div>
       </div>
     `,
     )
@@ -444,9 +399,9 @@ function renderProjectsGrid() {
 
   if (syncBadge) {
     if (state.projectSource === "supabase") {
-      syncBadge.innerHTML = `<span class="status-dot status-dot-success"></span><span>Tersinkron · Supabase Live</span>`;
+      syncBadge.innerHTML = `<span class="status-dot status-dot-success" aria-hidden="true"></span><span>Tersinkron · Supabase</span>`;
     } else {
-      syncBadge.innerHTML = `<span class="status-dot status-dot-loading"></span><span>Data Resmi · Profile.md</span>`;
+      syncBadge.innerHTML = `<span class="status-dot status-dot-ready" aria-hidden="true"></span><span>Data Profil Lokal</span>`;
     }
   }
 
@@ -460,86 +415,49 @@ function renderProjectsGrid() {
   grid.innerHTML = filtered
     .map((proj, index) => {
       const isYouTube = /youtube/i.test(proj.platform);
-      const badgeColor = isYouTube
-        ? "bg-[#E11D48]/18 text-[#FB7185] border-[#FB7185]/35"
-        : "bg-[#2563EB]/18 text-[#60A5FA] border-[#60A5FA]/35";
+      const isFeatured =
+        state.activeProjectFilter === "all" && Boolean(proj.thumbnail_url);
+      const badgeClass = isYouTube ? "project-badge--yt" : "project-badge--ig";
+      const orderNum = String(proj.display_order || index + 1).padStart(2, "0");
 
-      const visualPreview = proj.thumbnail_url
+      const thumbHtml = proj.thumbnail_url
         ? `
-          <div class="relative h-44 rounded-2xl overflow-hidden bg-[#191920] border border-white/10 group">
+          <div class="project-thumb-wrap">
             <img
               src="${escapeHtml(proj.thumbnail_url)}"
               alt="Pratinjau ${escapeHtml(proj.title)}"
+              width="480"
+              height="270"
               loading="lazy"
               decoding="async"
-              class="w-full h-full object-cover brightness-90 transition-transform duration-500 group-hover:scale-105"
+              class="project-thumb"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#09090B]/85 via-[#09090B]/20 to-transparent"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.76rem] font-semibold border bg-[#09090B]/90 text-[#FB7185] border-[#FB7185]/45">
-              ${escapeHtml(proj.platform)}
-            </span>
-            <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-[#E11D48] text-white flex items-center justify-center shadow-lg" aria-hidden="true">
-              <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </span>
           </div>
         `
-        : `
-          <div class="relative h-44 rounded-2xl overflow-hidden bg-gradient-to-br from-[#1B131C] via-[#131624] to-[#0D1017] border border-white/10 p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.76rem] font-semibold border ${badgeColor}">
-                ${escapeHtml(proj.platform)}
-              </span>
-              <span class="font-mono text-[0.76rem] text-[#90909E]">HCDT · 0${
-                proj.display_order || index + 1
-              }</span>
-            </div>
-            <div class="flex items-end justify-between gap-3">
-              <div>
-                <p class="font-mono text-[0.76rem] uppercase tracking-wider text-[#FB7185]">Educational Reels</p>
-                <p class="text-[0.92rem] font-semibold text-[#F4F4F6] mt-0.5">${escapeHtml(
-                  proj.course,
-                )}</p>
-              </div>
-              <span class="w-10 h-10 rounded-2xl bg-[#2563EB]/25 border border-[#60A5FA]/40 text-[#60A5FA] flex items-center justify-center shrink-0" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
-              </span>
-            </div>
-          </div>
-        `;
+        : "";
 
       return `
-        <article class="hig-card hig-card-interactive p-5 flex flex-col justify-between gap-4">
-          <div class="flex flex-col gap-3.5">
-            ${visualPreview}
-            <div>
-              <p class="text-[0.8rem] font-semibold text-[#60A5FA] mb-1">${escapeHtml(
-                proj.course,
-              )}</p>
-              <h3 class="text-[1.08rem] font-bold text-[#F4F4F6] leading-snug">${escapeHtml(
-                proj.title,
-              )}</h3>
-              <p class="text-[0.92rem] text-[#B8B8C3] leading-relaxed mt-2">${escapeHtml(
-                proj.description,
-              )}</p>
+        <article class="project-card ${isFeatured ? "project-card--featured" : ""}">
+          ${thumbHtml}
+          <div class="project-body">
+            <div class="project-meta-row">
+              <span class="project-badge ${badgeClass}">${escapeHtml(proj.platform)}</span>
+              <span class="project-order">HCDT · ${escapeHtml(orderNum)}</span>
             </div>
-          </div>
-          <div class="pt-2 flex items-center gap-2.5">
-            <a
-              href="${escapeHtml(proj.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hig-btn ${
-                isYouTube ? "hig-btn-primary" : "hig-btn-blue"
-              } w-full"
-              aria-label="Buka proyek ${escapeHtml(proj.title)} di ${escapeHtml(
-        proj.platform,
-      )}"
-            >
-              <span>${
-                isYouTube ? "Tonton di YouTube" : "Buka Instagram Reels"
-              }</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-            </a>
+            <p class="project-course">${escapeHtml(proj.course)}</p>
+            <h3 class="project-title">${escapeHtml(proj.title)}</h3>
+            <p class="project-desc">${escapeHtml(proj.description)}</p>
+            <div class="project-actions">
+              <a
+                href="${escapeHtml(proj.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn ${isYouTube ? "btn-primary" : "btn-blue"} btn-full"
+                aria-label="Buka ${escapeHtml(proj.title)} di ${escapeHtml(proj.platform)}"
+              >
+                ${isYouTube ? "Tonton di YouTube" : "Buka Instagram Reels"}
+              </a>
+            </div>
           </div>
         </article>
       `;
@@ -567,9 +485,7 @@ function setupProjectFilterControls() {
   });
 }
 
-// ============================================================================
-// 5. FITUR DOWNLOADER 15 PLATFORMS (1 PLATFORM = 1 KOLOM MANDIRI)
-// ============================================================================
+// Fitur downloader 15 platform (1 platform = 1 kolom)
 function detectMatchingPlatform(rawUrl) {
   try {
     const hostname = new URL(rawUrl).hostname.toLowerCase();
@@ -608,12 +524,12 @@ function renderDownloaderColumns() {
 
   if (visiblePlatforms.length === 0) {
     grid.innerHTML = `
-      <div class="hig-card p-8 col-span-full text-center flex flex-col items-center gap-3">
-        <p class="text-[1.05rem] font-bold text-[#F4F4F6]">Platform Tidak Ditemukan</p>
-        <p class="text-[0.92rem] text-[#B8B8C3] max-w-md">
-          Tidak ada kolom platform yang cocok dengan kata kunci pencarian Anda. Kosongkan filter untuk melihat ke-15 kolom downloader.
+      <div class="dl-empty-card">
+        <p class="panel-title">Platform Tidak Ditemukan</p>
+        <p class="section-desc">
+          Tidak ada kolom platform yang cocok dengan kata kunci pencarian Anda. Atur ulang filter untuk melihat ke-15 kolom downloader.
         </p>
-        <button type="button" id="reset-platform-filter-btn" class="hig-btn hig-btn-secondary mt-1">
+        <button type="button" id="reset-platform-filter-btn" class="btn btn-secondary">
           Tampilkan Semua 15 Platform
         </button>
       </div>
@@ -625,14 +541,11 @@ function renderDownloaderColumns() {
         state.platformSearchQuery = "";
         const searchInput = document.getElementById("platform-search-input");
         if (searchInput) searchInput.value = "";
-        document
-          .querySelectorAll("[data-platform-cat]")
-          .forEach((el) =>
-            el.setAttribute(
-              "aria-selected",
-              el.getAttribute("data-platform-cat") === "all" ? "true" : "false",
-            ),
-          );
+        document.querySelectorAll("[data-platform-cat]").forEach((el) => {
+          const isAll = el.getAttribute("data-platform-cat") === "all";
+          el.setAttribute("aria-selected", isAll ? "true" : "false");
+          el.classList.toggle("is-active", isAll);
+        });
         renderDownloaderColumns();
       });
     }
@@ -644,61 +557,38 @@ function renderDownloaderColumns() {
       const usedCount = state.downloadStats[p.id] || 0;
       return `
       <section
-        class="hig-card hig-card-interactive platform-column gap-4"
+        class="platform-col"
         id="col-${escapeHtml(p.id)}"
         data-platform-id="${escapeHtml(p.id)}"
         data-state="ready"
         aria-labelledby="title-${escapeHtml(p.id)}"
       >
-        <!-- Header Kolom Platform -->
-        <div class="flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-2xl bg-[#191920] border border-white/10 flex items-center justify-center text-[#FB7185] shrink-0">
-                <div class="w-5 h-5">${p.icon}</div>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-[0.75rem] font-semibold text-[#90909E]">#${escapeHtml(
-                    p.number,
-                  )}</span>
-                  <h3 id="title-${escapeHtml(
-                    p.id,
-                  )}" class="text-[1.04rem] font-bold text-[#F4F4F6] truncate">
+        <div>
+          <div class="platform-head">
+            <div class="platform-id-wrap">
+              <div class="platform-icon-box">${p.icon}</div>
+              <div style="min-width: 0;">
+                <div class="platform-title-row">
+                  <span class="platform-num">#${escapeHtml(p.number)}</span>
+                  <h3 id="title-${escapeHtml(p.id)}" class="platform-name">
                     ${escapeHtml(p.name)}
                   </h3>
                 </div>
-                <p class="text-[0.78rem] font-medium text-[#60A5FA] mt-0.5">${escapeHtml(
-                  p.badge,
-                )}</p>
+                <p class="platform-badge">${escapeHtml(p.badge)}</p>
               </div>
             </div>
 
-            <!-- Indikator Status Kolom (Warna + Ikon Titik + Teks agar aksesibel) -->
-            <div
-              id="status-pill-${escapeHtml(p.id)}"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[0.76rem] font-semibold text-[#B8B8C3] shrink-0"
-              aria-live="polite"
-            >
-              <span class="status-dot status-dot-ready" id="status-dot-${escapeHtml(
-                p.id,
-              )}"></span>
-              <span id="status-text-${escapeHtml(p.id)}">${
-        usedCount > 0 ? `Siap · ${usedCount}x` : "Siap"
-      }</span>
+            <div id="status-pill-${escapeHtml(p.id)}" class="status-pill" aria-live="polite">
+              <span class="status-dot status-dot-ready" id="status-dot-${escapeHtml(p.id)}" aria-hidden="true"></span>
+              <span id="status-text-${escapeHtml(p.id)}">${usedCount > 0 ? `Siap · ${usedCount}x` : "Siap"}</span>
             </div>
           </div>
 
-          <!-- Form Input URL & Tombol Ekstraksi -->
-          <form class="dl-form flex flex-col gap-2.5" data-platform-id="${escapeHtml(
-            p.id,
-          )}" novalidate>
-            <label for="input-${escapeHtml(
-              p.id,
-            )}" class="text-[0.8rem] font-medium text-[#B8B8C3]">
+          <form class="dl-form" style="margin-top: 14px;" data-platform-id="${escapeHtml(p.id)}" novalidate>
+            <label for="input-${escapeHtml(p.id)}" class="field-label">
               Tautan ${escapeHtml(p.name)}
             </label>
-            <div class="flex items-center gap-2">
+            <div class="dl-input-row">
               <input
                 id="input-${escapeHtml(p.id)}"
                 name="url"
@@ -707,36 +597,28 @@ function renderDownloaderColumns() {
                 autocomplete="off"
                 spellcheck="false"
                 placeholder="${escapeHtml(p.placeholder)}"
-                class="hig-input flex-1 text-[0.88rem]"
+                class="field-input"
               />
               <button
                 type="button"
-                class="hig-btn hig-btn-ghost px-3 shrink-0"
+                class="btn btn-ghost btn-sm"
                 data-paste-for="${escapeHtml(p.id)}"
-                aria-label="Tempel tautan dari papan klip untuk ${escapeHtml(
-                  p.name,
-                )}"
+                aria-label="Tempel tautan dari papan klip untuk ${escapeHtml(p.name)}"
                 title="Tempel dari Clipboard"
               >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
-                <span class="text-[0.8rem]">Tempel</span>
+                Tempel
               </button>
             </div>
 
-            <div class="flex items-center gap-2 pt-0.5">
-              <button
-                type="submit"
-                id="btn-${escapeHtml(p.id)}"
-                class="hig-btn hig-btn-primary flex-1"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Unduh ${escapeHtml(p.name)}</span>
+            <div class="dl-btn-row">
+              <button type="submit" id="btn-${escapeHtml(p.id)}" class="btn btn-primary">
+                Unduh ${escapeHtml(p.name)}
               </button>
               <button
                 type="button"
                 id="cancel-${escapeHtml(p.id)}"
                 data-cancel-for="${escapeHtml(p.id)}"
-                class="hig-btn hig-btn-secondary px-3.5"
+                class="btn btn-secondary"
                 hidden
                 aria-label="Batalkan proses ekstraksi ${escapeHtml(p.name)}"
               >
@@ -746,8 +628,7 @@ function renderDownloaderColumns() {
           </form>
         </div>
 
-        <!-- Area Output Dinamis (Skeleton Loading / Lag Banner / Hasil Unduhan) -->
-        <div id="output-${escapeHtml(p.id)}" class="empty:hidden" aria-live="polite"></div>
+        <div id="output-${escapeHtml(p.id)}" class="dl-output" aria-live="polite"></div>
       </section>
     `;
     })
@@ -760,12 +641,8 @@ function setColumnStatus(platformId, mode, label) {
   const text = document.getElementById(`status-text-${platformId}`);
 
   if (col) col.setAttribute("data-state", mode === "lag" ? "loading" : mode);
-  if (dot) {
-    dot.className = `status-dot status-dot-${mode}`;
-  }
-  if (text) {
-    text.textContent = label;
-  }
+  if (dot) dot.className = `status-dot status-dot-${mode}`;
+  if (text) text.textContent = label;
 }
 
 async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false) {
@@ -776,7 +653,6 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
 
   const cleanUrl = String(rawUrl || "").trim();
 
-  // Validasi URL Kosong atau Bukan HTTP/HTTPS
   let parsedUrl = null;
   try {
     parsedUrl = new URL(cleanUrl);
@@ -791,8 +667,8 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
   ) {
     if (inputEl) inputEl.classList.add("is-invalid");
     setColumnStatus(platform.id, "error", "URL Tidak Valid");
-    openHigModal({
-      badge: `Validasi Kolom · ${platform.name}`,
+    openErrorModal({
+      badge: `Validasi · ${platform.name}`,
       title: `Masukkan Tautan ${platform.name} yang Valid`,
       message:
         "Kolom tautan masih kosong atau belum diawali dengan protokol https:// yang lengkap.",
@@ -808,20 +684,18 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
 
   if (inputEl) inputEl.classList.remove("is-invalid");
 
-  // Deteksi cerdas bila pengguna menempel tautan platform lain (Agency & Forgiveness Apple HIG)
   if (!bypassDomainCheck) {
     const matchedOther = detectMatchingPlatform(cleanUrl);
     if (matchedOther && matchedOther.id !== platform.id) {
-      openHigModal({
+      openErrorModal({
         badge: "Deteksi Platform Otomatis",
         title: `Tautan Terdeteksi Milik ${matchedOther.name}`,
-        message: `Anda menempelkan tautan ${matchedOther.name} pada kolom ${platform.name}. Apakah Anda ingin memindahkannya langsung ke kolom ${matchedOther.name}?`,
+        message: `Anda menempelkan tautan ${matchedOther.name} di kolom ${platform.name}. Pindahkan ke kolom ${matchedOther.name} dan mulai unduhan?`,
         suggestion:
-          "Pilih Pindah & Unduh agar ekstraksi berjalan di kolom platform yang tepat.",
+          "Pilih Pindah ke Platform agar ekstraksi berjalan di kolom yang sesuai.",
         primaryLabel: `Pindah ke ${matchedOther.name}`,
         cancelLabel: "Tetap di Sini",
         onPrimary: () => {
-          // Pastikan semua platform tampil jika sedang terfilter
           if (state.activePlatformCategory !== "all" || state.platformSearchQuery) {
             state.activePlatformCategory = "all";
             state.platformSearchQuery = "";
@@ -840,31 +714,27 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
     }
   }
 
-  // Batalkan request sebelumnya di kolom ini jika ada
   if (state.activeControllers.has(platform.id)) {
     state.activeControllers.get(platform.id).abort();
   }
   const abortController = new AbortController();
   state.activeControllers.set(platform.id, abortController);
 
-  // State Loading Awal (`buttons.md` + `loading.md`)
-  setColumnStatus(platform.id, "loading", "Mengekstrak…");
+  setColumnStatus(platform.id, "loading", "Mengekstrak...");
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span class="hig-spinner" aria-hidden="true"></span><span>Memproses…</span>`;
+    submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Memproses...</span>`;
   }
   if (cancelBtn) cancelBtn.hidden = false;
 
   if (outputEl) {
     outputEl.innerHTML = `
-      <div class="pt-2 border-t border-white/10 flex flex-col gap-2.5" id="loading-box-${escapeHtml(
-        platform.id,
-      )}">
-        <div class="flex items-center gap-3">
-          <div class="hig-skeleton w-14 h-14 rounded-xl shrink-0"></div>
-          <div class="flex-1 flex flex-col gap-2">
-            <div class="hig-skeleton h-4 w-4/5"></div>
-            <div class="hig-skeleton h-3.5 w-1/2"></div>
+      <div class="dl-loading-box" id="loading-box-${escapeHtml(platform.id)}">
+        <div class="dl-loading-row">
+          <div class="skeleton skeleton-thumb"></div>
+          <div class="skeleton-stack">
+            <div class="skeleton skeleton-h-4 skeleton-w-80"></div>
+            <div class="skeleton skeleton-h-4 skeleton-w-50"></div>
           </div>
         </div>
         <div id="lag-slot-${escapeHtml(platform.id)}"></div>
@@ -877,15 +747,15 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
     platform,
     externalSignal: abortController.signal,
     onLagDetected: () => {
-      setColumnStatus(platform.id, "lag", "Koneksi Lambat…");
+      setColumnStatus(platform.id, "lag", "Koneksi Lambat...");
       const lagSlot = document.getElementById(`lag-slot-${platform.id}`);
       if (lagSlot) {
         lagSlot.innerHTML = `
-          <div class="lag-banner flex items-start gap-2.5">
-            <span class="hig-spinner border-amber-400/30 border-t-amber-300 mt-0.5" aria-hidden="true"></span>
+          <div class="lag-banner">
+            <span class="spinner spinner-warn" aria-hidden="true"></span>
             <div>
-              <p class="font-semibold text-[#FDE68A] leading-snug">Respon server sedikit lambat</p>
-              <p class="text-[0.78rem] text-[#FCD34D]/90 mt-0.5">Sistem masih mengekstrak kualitas media terbaik. Anda tetap dapat menggulir halaman atau menekan Batal.</p>
+              <p><strong>Respon server sedang lambat</strong></p>
+              <p class="lag-banner-sub">Sistem masih menunggu hasil ekstraksi. Anda dapat menggulir halaman atau menekan Batal.</p>
             </div>
           </div>
         `;
@@ -895,13 +765,9 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
 
   state.activeControllers.delete(platform.id);
 
-  // Kembalikan kondisi tombol
   if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerHTML = `
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Unduh ${escapeHtml(platform.name)}</span>
-    `;
+    submitBtn.textContent = `Unduh ${platform.name}`;
   }
   if (cancelBtn) cancelBtn.hidden = true;
 
@@ -916,14 +782,14 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
     setColumnStatus(platform.id, "error", "Gagal Ekstrak");
     if (outputEl) {
       outputEl.innerHTML = `
-        <div class="pt-2 border-t border-white/10">
-          <p class="text-[0.82rem] text-[#FB7185] font-medium">
+        <div class="dl-error-box">
+          <p class="dl-error-text">
             ${escapeHtml(result.error?.title || "Gagal memproses tautan.")}
           </p>
         </div>
       `;
     }
-    openHigModal({
+    openErrorModal({
       badge: `Downloader · ${platform.name}`,
       title: result.error?.title || `Gagal Mengekstrak ${platform.name}`,
       message:
@@ -940,41 +806,28 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
     return;
   }
 
-  // Sukses! Tampilkan kartu unduhan di dalam kolom platform
   state.downloadStats[platform.id] = (state.downloadStats[platform.id] || 0) + 1;
-  setColumnStatus(
-    platform.id,
-    "success",
-    `Siap Unduh · ${result.latencyMs}ms`,
-  );
+  setColumnStatus(platform.id, "success", `Siap Unduh · ${result.latencyMs}ms`);
 
   const media = result.media;
   if (outputEl) {
     outputEl.innerHTML = `
-      <div class="pt-3 border-t border-white/10 flex flex-col gap-3">
-        <div class="flex items-start gap-3">
+      <div class="dl-result-box">
+        <div class="dl-result-head">
           ${
             media.thumbnail
-              ? `<img src="${escapeHtml(
-                  media.thumbnail,
-                )}" alt="Thumbnail media" loading="lazy" class="w-16 h-16 rounded-xl object-cover bg-[#191920] border border-white/10 shrink-0" />`
-              : `<div class="w-14 h-14 rounded-xl bg-[#2563EB]/20 border border-[#60A5FA]/35 flex items-center justify-center text-[#60A5FA] shrink-0 font-mono text-xs font-bold">READY</div>`
+              ? `<img src="${escapeHtml(media.thumbnail)}" alt="Thumbnail ${escapeHtml(media.title)}" width="64" height="64" loading="lazy" class="dl-result-thumb" />`
+              : `<div class="dl-result-fallback">MEDIA</div>`
           }
-          <div class="min-w-0 flex-1">
-            <p class="text-[0.9rem] font-bold text-[#F4F4F6] line-clamp-2 leading-snug">${escapeHtml(
-              media.title,
-            )}</p>
-            <p class="text-[0.76rem] font-mono text-[#90909E] mt-1">
-              ${escapeHtml(
-                [media.author, media.duration, result.via]
-                  .filter(Boolean)
-                  .join(" · "),
-              )}
+          <div style="min-width: 0; flex: 1;">
+            <p class="dl-result-title">${escapeHtml(media.title)}</p>
+            <p class="dl-result-meta">
+              ${escapeHtml([media.author, media.duration, result.via].filter(Boolean).join(" · "))}
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="dl-qualities">
           ${media.qualities
             .map(
               (q, idx) => `
@@ -983,13 +836,9 @@ async function executeColumnDownload(platform, rawUrl, bypassDomainCheck = false
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                class="hig-btn ${
-                  idx === 0
-                    ? "hig-btn-blue flex-1"
-                    : "hig-btn-secondary text-[0.82rem] py-2 px-3"
-                }"
+                class="btn ${idx === 0 ? "btn-blue" : "btn-secondary btn-sm"}"
               >
-                <span>${escapeHtml(q.label)}</span>
+                ${escapeHtml(q.label)}
               </a>
             `,
             )
@@ -1006,7 +855,6 @@ function setupDownloaderEvents() {
   const searchInput = document.getElementById("platform-search-input");
 
   if (grid) {
-    // Submit per kolom platform
     grid.addEventListener("submit", (e) => {
       const form = e.target.closest(".dl-form");
       if (!form) return;
@@ -1018,14 +866,12 @@ function setupDownloaderEvents() {
       executeColumnDownload(platform, inputEl.value);
     });
 
-    // Hapus state error merah secara dinamis saat mengetik (`entering-data.md`)
     grid.addEventListener("input", (e) => {
-      if (e.target.matches(".hig-input")) {
+      if (e.target.matches(".field-input")) {
         e.target.classList.remove("is-invalid");
       }
     });
 
-    // Tombol Tempel Clipboard & Batal
     grid.addEventListener("click", async (e) => {
       const pasteBtn = e.target.closest("[data-paste-for]");
       if (pasteBtn) {
@@ -1042,7 +888,7 @@ function setupDownloaderEvents() {
             showToast("Tautan ditempel dari papan klip.");
           } else {
             inputEl.focus();
-            showToast("Papan klip kosong. Tempel secara manual (Ctrl+V).");
+            showToast("Papan klip kosong. Tempel manual (Ctrl+V).");
           }
         } catch {
           inputEl.focus();
@@ -1086,19 +932,37 @@ function setupDownloaderEvents() {
   }
 }
 
-// ============================================================================
-// 6. GUESTBOOK / FORM PESAN PENGUNJUNG SUPABASE (`messages`)
-// ============================================================================
-function renderGuestbookList(messages, ready = true) {
+// Buku tamu Supabase (loading, empty, dan error state terpisah)
+function renderGuestbookList(messages, ready = true, reason = "") {
   const container = document.getElementById("guestbook-messages-list");
   if (!container) return;
 
-  if (!ready || !Array.isArray(messages) || messages.length === 0) {
+  if (!ready) {
     container.innerHTML = `
-      <div class="rounded-2xl bg-[#191920]/75 border border-white/[0.08] p-5 text-center">
-        <p class="text-[0.95rem] font-semibold text-[#F4F4F6]">Belum Ada Pesan Publik</p>
-        <p class="text-[0.85rem] text-[#B8B8C3] mt-1">
-          Jadilah pengunjung pertama yang meninggalkan sapaan, dukungan, atau ajakan diskusi untuk Utsman!
+      <div class="guestbook-state-box">
+        <p class="panel-title">Buku Tamu Belum Terhubung</p>
+        <p class="section-desc">
+          ${escapeHtml(reason || "Koneksi ke tabel messages Supabase belum tersedia saat ini.")}
+        </p>
+        <a
+          href="https://wa.me/6285151608300"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+        >
+          Hubungi via WhatsApp
+        </a>
+      </div>
+    `;
+    return;
+  }
+
+  if (!Array.isArray(messages) || messages.length === 0) {
+    container.innerHTML = `
+      <div class="guestbook-state-box">
+        <p class="panel-title">Belum Ada Pesan Publik</p>
+        <p class="section-desc">
+          Jadilah pengunjung pertama yang mengirim pesan melalui formulir di samping.
         </p>
       </div>
     `;
@@ -1108,23 +972,15 @@ function renderGuestbookList(messages, ready = true) {
   container.innerHTML = messages
     .map(
       (msg) => `
-      <article class="rounded-2xl bg-[#191920]/85 border border-white/[0.08] p-4 flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="font-bold text-[0.92rem] text-[#F4F4F6] truncate">${escapeHtml(
-              msg.sender_name,
-            )}</span>
-            <span class="px-2 py-0.5 rounded-full text-[0.75rem] font-semibold bg-[#2563EB]/20 text-[#60A5FA] border border-[#60A5FA]/30">
-              ${escapeHtml(msg.topic || "Dukungan")}
-            </span>
+      <article class="guestbook-msg">
+        <div class="guestbook-msg-head">
+          <div class="guestbook-sender-wrap">
+            <span class="guestbook-sender">${escapeHtml(msg.sender_name)}</span>
+            <span class="guestbook-topic">${escapeHtml(msg.topic || "Dukungan")}</span>
           </div>
-          <time class="font-mono text-[0.75rem] text-[#90909E] shrink-0">${escapeHtml(
-            formatRelativeDate(msg.created_at),
-          )}</time>
+          <time class="guestbook-time">${escapeHtml(formatRelativeDate(msg.created_at))}</time>
         </div>
-        <p class="text-[0.9rem] text-[#B8B8C3] leading-relaxed">${escapeHtml(
-          msg.message,
-        )}</p>
+        <p class="guestbook-text">${escapeHtml(msg.message)}</p>
       </article>
     `,
     )
@@ -1161,18 +1017,18 @@ function setupGuestbookForm() {
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.innerHTML = `<span class="hig-spinner" aria-hidden="true"></span><span>Mengirim Pesan…</span>`;
+      submitBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Mengirim Pesan...</span>`;
     }
 
     const res = await submitGuestbookMessage(payload);
 
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<span>Kirim Pesan ke Buku Tamu</span>`;
+      submitBtn.textContent = "Kirim Pesan ke Buku Tamu";
     }
 
     if (!res.ok) {
-      openHigModal({
+      openErrorModal({
         badge: "Buku Tamu Supabase",
         title: res.error.title,
         message: res.error.message,
@@ -1192,7 +1048,7 @@ function setupGuestbookForm() {
 
     form.reset();
     if (charCount) charCount.textContent = "0 / 600";
-    showToast("Terima kasih! Pesan Anda telah tersimpan di Supabase.");
+    showToast("Pesan Anda tersimpan di buku tamu.");
 
     const refreshed = await fetchGuestbookMessages();
     if (refreshed.ready && refreshed.messages.length > 0) {
@@ -1203,44 +1059,76 @@ function setupGuestbookForm() {
   });
 }
 
-// ============================================================================
-// 7. SCROLL ANIMATION, NAVBAR LIQUID GLASS & NETWORK LAG MONITOR
-// ============================================================================
-function openMobileMenu() {
+// Menu toggle mobile, active nav link, scroll reveal, dan telemetri jaringan
+function setMobileMenuState(open, returnFocus = false) {
   const menu = document.getElementById("mobile-nav-drawer");
   const toggleBtn = document.getElementById("mobile-menu-toggle");
-  if (!menu) return;
-  menu.hidden = false;
-  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+  const labelEl = document.getElementById("mobile-menu-label");
+  const openIcon = document.getElementById("icon-menu-open");
+  const closeIcon = document.getElementById("icon-menu-close");
+  if (!menu || !toggleBtn) return;
+
+  menu.hidden = !open;
+  menu.classList.toggle("is-open", open);
+  toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  toggleBtn.setAttribute(
+    "aria-label",
+    open ? "Tutup menu navigasi" : "Buka menu navigasi",
+  );
+
+  if (labelEl) labelEl.textContent = open ? "Tutup" : "Menu";
+  if (openIcon) openIcon.hidden = open;
+  if (closeIcon) closeIcon.hidden = !open;
+
+  if (!open && returnFocus) {
+    toggleBtn.focus();
+  }
 }
 
-function closeMobileMenu() {
+function openMobileMenu() {
+  setMobileMenuState(true, false);
+}
+
+function closeMobileMenu(returnFocus = false) {
   const menu = document.getElementById("mobile-nav-drawer");
-  const toggleBtn = document.getElementById("mobile-menu-toggle");
   if (!menu || menu.hidden) return;
-  menu.hidden = true;
-  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+  setMobileMenuState(false, returnFocus);
 }
 
 function setupScrollAndNavigation() {
+  const siteHeader = document.getElementById("site-header");
   const navbar = document.getElementById("main-navbar");
   const mobileToggle = document.getElementById("mobile-menu-toggle");
   const mobileDrawer = document.getElementById("mobile-nav-drawer");
 
-  if (mobileToggle) {
+  if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener("click", () => {
-      if (mobileDrawer?.hidden) openMobileMenu();
-      else closeMobileMenu();
+      if (mobileDrawer.hidden) openMobileMenu();
+      else closeMobileMenu(false);
     });
-  }
 
-  if (mobileDrawer) {
     mobileDrawer.addEventListener("click", (e) => {
-      if (e.target.closest("a")) closeMobileMenu();
+      if (e.target.closest("a")) closeMobileMenu(false);
     });
+
+    // Tutup drawer saat klik di luar navbar
+    document.addEventListener("click", (e) => {
+      if (mobileDrawer.hidden) return;
+      if (navbar && !navbar.contains(e.target)) {
+        closeMobileMenu(false);
+      }
+    });
+
+    // Tutup drawer otomatis saat layar membesar ke breakpoint desktop
+    const desktopMq = window.matchMedia("(min-width: 960px)");
+    const onBreakpointChange = (e) => {
+      if (e.matches) closeMobileMenu(false);
+    };
+    if (typeof desktopMq.addEventListener === "function") {
+      desktopMq.addEventListener("change", onBreakpointChange);
+    }
   }
 
-  // Scroll-edge Liquid Glass elevation (`liquid-glass.md` Rule 6)
   let ticking = false;
   window.addEventListener(
     "scroll",
@@ -1248,8 +1136,8 @@ function setupScrollAndNavigation() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        if (navbar) {
-          navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+        if (siteHeader) {
+          siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
         }
         ticking = false;
       });
@@ -1257,7 +1145,6 @@ function setupScrollAndNavigation() {
     { passive: true },
   );
 
-  // Reveal on scroll (`IntersectionObserver` ringan 60fps)
   const revealItems = document.querySelectorAll(".reveal-on-scroll");
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -1269,14 +1156,13 @@ function setupScrollAndNavigation() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
     );
     revealItems.forEach((el) => revealObserver.observe(el));
   } else {
     revealItems.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Highlight active section in navbar
   const sections = document.querySelectorAll("main section[id], footer[id]");
   const navLinks = document.querySelectorAll(".nav-link[data-section]");
   if ("IntersectionObserver" in window && sections.length > 0) {
@@ -1286,10 +1172,10 @@ function setupScrollAndNavigation() {
           if (!entry.isIntersecting) continue;
           const id = entry.target.getAttribute("id");
           navLinks.forEach((link) => {
-            link.classList.toggle(
-              "is-active",
-              link.getAttribute("data-section") === id,
-            );
+            const active = link.getAttribute("data-section") === id;
+            link.classList.toggle("is-active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
           });
         }
       },
@@ -1330,14 +1216,10 @@ function setupNetworkLagTelemetry() {
   updateNetworkState();
 }
 
-// ============================================================================
-// 8. BOOTSTRAP APLIKASI UTAMA
-// ============================================================================
 async function bootstrapApp() {
   const bootBar = document.getElementById("top-boot-bar");
   if (bootBar) bootBar.classList.add("is-loading");
 
-  // Render komponen statis seketika tanpa menunggu jaringan (`loading.md`: Show something ASAP)
   renderBiodataAndStory();
   renderProjectsSkeleton();
   renderDownloaderColumns();
@@ -1352,7 +1234,6 @@ async function bootstrapApp() {
   setupScrollAndNavigation();
   setupNetworkLagTelemetry();
 
-  // Sinkronisasi asinkron dengan Supabase di latar belakang
   try {
     await getSupabaseClient();
     const [projectsResult, guestbookResult, statsMap] = await Promise.all([
@@ -1366,9 +1247,12 @@ async function bootstrapApp() {
     state.downloadStats = statsMap || {};
 
     renderProjectsGrid();
-    renderGuestbookList(guestbookResult.messages, guestbookResult.ready);
+    renderGuestbookList(
+      guestbookResult.messages,
+      guestbookResult.ready,
+      guestbookResult.reason,
+    );
 
-    // Perbarui badge jumlah pemakaian platform bila ada log di Supabase
     for (const [platformId, count] of Object.entries(state.downloadStats)) {
       if (count > 0) {
         const textEl = document.getElementById(`status-text-${platformId}`);
@@ -1380,7 +1264,7 @@ async function bootstrapApp() {
   } catch {
     state.projectSource = "local-seed";
     renderProjectsGrid();
-    renderGuestbookList([], false);
+    renderGuestbookList([], false, "Gagal memuat data awal Supabase.");
   } finally {
     if (bootBar) {
       bootBar.classList.remove("is-loading");

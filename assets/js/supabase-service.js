@@ -1,6 +1,4 @@
-// ============================================================================
-// INTEGRASI BACKEND SUPABASE (`@supabase/supabase-js`) & PROXY `alldl`
-// ============================================================================
+// Integrasi backend Supabase dan proxy ekstraksi media alldl
 
 import { APP_CONFIG } from "./config.js";
 import { FALLBACK_PROJECTS } from "./data.js";
@@ -37,7 +35,7 @@ export async function getSupabaseClient() {
               },
               global: {
                 headers: {
-                  "x-application-name": "utsman-portfolio-hig",
+                  "x-application-name": "utsman-portfolio-web",
                 },
               },
             },

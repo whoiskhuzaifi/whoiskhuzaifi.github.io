@@ -1,13 +1,11 @@
-// ============================================================================
-// DATA KONTEN RESMI DARI `Profile.md` & KONFIGURASI 15 PLATFORM DOWNLOADER
-// ============================================================================
+// Data profil dari Profile.md dan daftar 15 platform downloader
 
 export const PROFILE_DATA = Object.freeze({
   name: "Utsman Khuzaifi Abdillah",
   shortName: "Utsman K. Abdillah",
   roleLine: "Mahasiswa PPKn Universitas Pamulang | IT & Bug Hunter",
   heroSummary:
-    "Memadukan kepekaan nilai kebangsaan di Fakultas Keguruan dan Ilmu Pendidikan dengan ketelitian eksplorasi keamanan siber dan teknologi web modern.",
+    "Mahasiswa Pendidikan Pancasila dan Kewarganegaraan yang mempelajari teknologi informasi serta bug hunting dari dasar.",
   biodata: [
     { label: "Nama Lengkap", value: "Utsman Khuzaifi Abdillah", mono: false },
     { label: "Tanggal Lahir", value: "09 Mei 2007", mono: false },
@@ -17,7 +15,7 @@ export const PROFILE_DATA = Object.freeze({
       mono: false,
     },
     { label: "Status", value: "Mahasiswa Aktif", mono: false },
-    { label: "Pekerjaan", value: "Tidak ada (Fokus Studi & Riset Mandiri)", mono: false },
+    { label: "Pekerjaan", value: "Tidak ada", mono: false },
     { label: "Universitas", value: "Universitas Pamulang (UNPAM)", mono: false },
     { label: "Fakultas", value: "Fakultas Keguruan dan Ilmu Pendidikan", mono: false },
     { label: "Program Studi", value: "Pendidikan Pancasila dan Kewarganegaraan", mono: false },
@@ -25,28 +23,28 @@ export const PROFILE_DATA = Object.freeze({
     { label: "NIM", value: "261011500076", mono: true },
   ],
   storyParagraphs: [
-    "Saya adalah anak laki-laki satu-satunya dari empat bersaudara, dengan latar belakang keahlian di bidang keagamaan serta teknologi informasi dan bug hunting.",
-    "Ketertarikan saya pada dunia IT dimulai sejak bangku kelas 4 SD pada tahun 2015. Selepas lulus Sekolah Dasar, saya sempat berhenti mendalami dunia teknologi selama beberapa tahun.",
-    "Kini, setelah memasuki bangku perkuliahan di Universitas Pamulang pada Program Studi Pendidikan Pancasila dan Kewarganegaraan (PPKn), tekad untuk kembali menyelami dunia teknologi tumbuh kembali. Saya memutuskan untuk mempelajari IT dari awal dengan modal pengetahuan yang sederhana agar memiliki keahlian sampingan yang relevan dan berdampak.",
+    "Saya adalah anak laki-laki satu-satunya dari 4 bersaudara, dengan latar belakang keahlian di bidang agama serta IT dan bug hunting.",
+    "Saya mulai belajar IT sejak kelas 4 SD pada tahun 2015. Setelah lulus SD, saya berhenti mempelajari ilmu teknologi untuk sementara waktu.",
+    "Setelah memasuki bangku kuliah di Prodi Pendidikan Pancasila dan Kewarganegaraan (PPKn) Universitas Pamulang, keinginan untuk belajar teknologi kembali muncul. Saya memutuskan memulai ulang belajar IT dari dasar dengan bekal seadanya agar memiliki keahlian sampingan di luar perkuliahan.",
   ],
   timeline: [
     {
       year: "2015 · Kelas 4 SD",
-      title: "Titik Awal Mengenal Dunia IT",
+      title: "Awal Mengenal Dunia IT",
       detail:
-        "Mulai mengeksplorasi dasar-dasar komputer, internet, dan rasa ingin tahu terhadap cara kerja sistem digital sejak usia sekolah dasar.",
+        "Mulai mempelajari dasar komputer, internet, dan cara kerja perangkat lunak sejak masih di bangku sekolah dasar.",
     },
     {
-      year: "Pasca Lulus SD",
-      title: "Masa Jeda & Penguatan Karakter",
+      year: "Setelah Lulus SD",
+      title: "Berhenti Sementara dari Dunia Teknologi",
       detail:
-        "Fokus pada pendidikan umum dan pendalaman ilmu agama sembari menata fondasi disiplin diri di lingkungan keluarga.",
+        "Tidak melanjutkan pembelajaran IT selepas lulus SD dan fokus pada pendidikan sekolah serta pendalaman agama.",
     },
     {
       year: "Kuliah · UNPAM",
-      title: "Bangkit Kembali: PPKn × IT & Bug Hunter",
+      title: "Belajar Ulang IT & Bug Hunting dari Awal",
       detail:
-        "Menempuh studi di Prodi PPKn (Kelas 01PPKP001 · NIM 261011500076) sambil memulai ulang perjalanan belajar IT dan keamanan siber dari dasar.",
+        "Kuliah di Prodi PPKn (Kelas 01PPKP001, NIM 261011500076) sambil membangun ulang kemampuan IT dan keamanan siber sebagai keahlian sampingan.",
     },
   ],
   contacts: [
@@ -152,7 +150,6 @@ export const PROFILE_DATA = Object.freeze({
   ],
 });
 
-// Seed proyek lokal (sinkron 1:1 dengan `supabase_schema.sql` dan `Profile.md`)
 export const FALLBACK_PROJECTS = Object.freeze([
   {
     id: "proj-1",
@@ -161,7 +158,7 @@ export const FALLBACK_PROJECTS = Object.freeze([
     platform: "YouTube",
     category_slug: "pancasila",
     description:
-      "Dokumentasi video wawancara lapangan berbasis pendekatan Human-Centered Design Thinking (HCDT) untuk menggali implementasi nilai-nilai Pancasila di masyarakat.",
+      "Video wawancara lapangan tugas HCDT Mata Kuliah Pancasila mengenai penerapan nilai-nilai Pancasila di lingkungan masyarakat.",
     url: "https://youtu.be/UiROZQNfxYE?si=zS8EF-vAmVddYqjG",
     thumbnail_url: "https://i.ytimg.com/vi/UiROZQNfxYE/hqdefault.jpg",
     display_order: 1,
@@ -173,7 +170,7 @@ export const FALLBACK_PROJECTS = Object.freeze([
     platform: "Instagram Reels",
     category_slug: "pancasila",
     description:
-      "Animasi edukasi visual berbasis HCDT yang mengemas pemahaman nilai dasar Pancasila dalam format Reels singkat dan mudah dipahami generasi muda.",
+      "Animasi edukasi HCDT untuk Mata Kuliah Pancasila yang menjelaskan pemahaman nilai dasar Pancasila dalam format Reels.",
     url: "https://www.instagram.com/reel/DgUKVRUMnPa/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
     thumbnail_url: null,
     display_order: 2,
@@ -185,38 +182,37 @@ export const FALLBACK_PROJECTS = Object.freeze([
     platform: "Instagram Reels",
     category_slug: "agama",
     description:
-      "Karya animasi edukatif berbasis HCDT untuk Mata Kuliah Agama yang menyampaikan pesan moral, etika, dan refleksi keagamaan secara komunikatif.",
+      "Animasi edukasi HCDT untuk Mata Kuliah Agama yang mengangkat pesan moral, etika, dan refleksi keagamaan.",
     url: "https://www.instagram.com/reel/DgUJMN1Mkoe/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
     thumbnail_url: null,
     display_order: 3,
   },
   {
     id: "proj-4",
-    title: "Educational Animation HCDT MK Profesi Keguruan — Seri 1",
+    title: "Educational Animation HCDT MK Profesi Keguruan (Seri 1)",
     course: "Mata Kuliah Profesi Keguruan",
     platform: "Instagram Reels",
     category_slug: "keguruan",
     description:
-      "Animasi pembelajaran berbasis HCDT mengenai etika, kompetensi pedagogik, dan peran strategis pendidik pada Mata Kuliah Profesi Keguruan.",
+      "Animasi pembelajaran HCDT seri pertama mengenai etika, kompetensi pendidik, dan peran guru pada Mata Kuliah Profesi Keguruan.",
     url: "https://www.instagram.com/reel/DgUHnu6MPxi/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
     thumbnail_url: null,
     display_order: 4,
   },
   {
     id: "proj-5",
-    title: "Educational Animation HCDT MK Profesi Keguruan — Seri 2",
+    title: "Educational Animation HCDT MK Profesi Keguruan (Seri 2)",
     course: "Mata Kuliah Profesi Keguruan",
     platform: "Instagram Reels",
     category_slug: "keguruan",
     description:
-      "Seri lanjutan animasi edukasi HCDT yang mengangkat semangat inovasi pengajaran serta dedikasi profesi guru di era transformasi digital.",
+      "Animasi pembelajaran HCDT seri kedua yang membahas praktik pengajaran dan dedikasi profesi guru.",
     url: "https://www.instagram.com/reel/DgWbGWxhcdy/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==",
     thumbnail_url: null,
     display_order: 5,
   },
 ]);
 
-// 15 Platform Downloader: 1 Platform = 1 Kolom Downloader Mandiri
 export const DOWNLOADER_PLATFORMS = Object.freeze([
   {
     id: "tiktok",

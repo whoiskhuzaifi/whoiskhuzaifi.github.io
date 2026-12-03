@@ -1,11 +1,5 @@
-// ============================================================================
-// KONFIGURASI FRONTEND SUPABASE & API DOWNLOADER
-// ============================================================================
-// Catatan Keamanan:
-// Kunci `sb_publishable_...` dirancang khusus oleh Supabase untuk digunakan di
-// sisi browser (GitHub Pages). Keamanan tabel tetap dijaga ketat oleh kebijakan
-// Row Level Security (RLS) di `supabase_schema.sql`.
-// ============================================================================
+// Konfigurasi frontend Supabase dan API downloader.
+// Kunci sb_publishable_ aman dipakai di browser; akses tabel dibatasi kebijakan RLS di supabase_schema.sql.
 
 const metaEnv = (typeof import.meta !== "undefined" && import.meta.env) || {};
 
